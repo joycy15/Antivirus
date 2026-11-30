@@ -1,0 +1,189 @@
+<UserControl x:Class="Antivirus.UI.Views.DashboardView" xmlns:views="clr-namespace:Antivirus.UI.Views" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,24,28,28">
+
+      <!-- En-tête -->
+      <Grid>
+        <StackPanel>
+          <TextBlock Text="Tableau de bord" Style="{StaticResource H1}"/>
+          <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+          <Button Content="Analyse personnalisée" Command="{Binding CustomScanCommand}" Style="{StaticResource GhostButton}" Margin="0,0,10,0"/>
+          <Button Content="Lancer une analyse rapide" Command="{Binding QuickScanCommand}" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Bandeau de protection -->
+      <Border Style="{StaticResource Card}" Padding="28" Margin="0,22,0,0">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#1B2A66" Offset="0"/>
+            <GradientStop Color="#131A33" Offset="0.45"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+          </Grid.ColumnDefinitions>
+
+          <Grid Width="90" Height="100" Margin="0,0,24,0">
+            <Path Data="{StaticResource ShieldGeometry}" Stretch="Uniform" Stroke="{StaticResource ShieldStroke}" StrokeThickness="4"/>
+            <TextBlock Text="A" FontSize="38" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-4,0,0"/>
+          </Grid>
+
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <Border HorizontalAlignment="Left" CornerRadius="8" Padding="10,3">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Setter Property="Background" Value="#262DE0B9"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsProtected}" Value="False">
+                      <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <TextBlock FontSize="11" FontWeight="SemiBold">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsProtected}" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+                <Run Text="● "/><Run Text="{Binding StatusPill, Mode=OneWay}"/>
+              </TextBlock>
+            </Border>
+            <TextBlock Text="{Binding StatusTitle}" FontSize="26" FontWeight="Bold" Margin="0,10,0,4"/>
+            <TextBlock Text="{Binding StatusSubtitle}" Style="{StaticResource Muted}" FontSize="13"/>
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" VerticalAlignment="Center">
+            <Border Style="{StaticResource InnerCard}" Padding="16,12" Margin="0,0,0,8">
+              <Grid>
+                <TextBlock Text="Protection en temps réel"/>
+                <TextBlock HorizontalAlignment="Right" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold">
+                  <Run Text="● "/><Run Text="{Binding RealtimeLabel, Mode=OneWay}"/>
+                </TextBlock>
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource InnerCard}" Padding="16,12" Margin="0,0,0,8">
+              <Grid>
+                <TextBlock Text="Moteur de signatures"/>
+                <TextBlock Text="{Binding SignatureLabel}" HorizontalAlignment="Right" Foreground="{DynamicResource MutedBrush}"/>
+              </Grid>
+            </Border>
+            <Border Style="{StaticResource InnerCard}" Padding="16,12">
+              <Grid>
+                <TextBlock Text="Moteur IA"/>
+                <TextBlock HorizontalAlignment="Right" Foreground="#8FA3FF" FontWeight="SemiBold">
+                  <Run Text="● "/><Run Text="{Binding AiLabel, Mode=OneWay}"/>
+                </TextBlock>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Statistiques -->
+      <UniformGrid Columns="4" Margin="-6,12,-6,0">
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="Fichiers analysés" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding TotalFiles}" Style="{StaticResource BigNumber}" Margin="0,6,0,4"/>
+            <TextBlock Text="depuis le premier lancement" Style="{StaticResource Muted}" FontSize="11"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="Menaces détectées" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding Threats}" Style="{StaticResource BigNumber}" Foreground="{DynamicResource DangerBrush}" Margin="0,6,0,4"/>
+            <TextBlock Text="{Binding ThreatsDetail}" Style="{StaticResource Muted}" FontSize="11"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="En quarantaine" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding QuarantineCount}" Style="{StaticResource BigNumber}" Foreground="{DynamicResource WarnBrush}" Margin="0,6,0,4"/>
+            <TextBlock Text="chiffrés en AES-256" Style="{StaticResource Muted}" FontSize="11"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="Dernier scan" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding LastScanTime}" Style="{StaticResource BigNumber}" Margin="0,6,0,4"/>
+            <TextBlock Text="{Binding LastScanLabel}" Style="{StaticResource Muted}" FontSize="11"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <!-- Alertes + activité -->
+      <Grid Margin="0,6,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}" Margin="0,6,6,6" VerticalAlignment="Top">
+          <StackPanel>
+            <Grid Margin="0,0,0,14">
+              <TextBlock Text="Alertes en temps réel" Style="{StaticResource H2}"/>
+              <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Muted}" FontSize="11">
+                <Run Text="● " Foreground="{DynamicResource DangerBrush}"/><Run Text="En direct"/>
+              </TextBlock>
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Alerts}"/>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,6,0,6" VerticalAlignment="Top">
+          <StackPanel>
+            <TextBlock Text="Activité des moteurs" Style="{StaticResource H2}"/>
+            <TextBlock Text="Fichiers examinés, par heure, sur les 12 dernières heures" Style="{StaticResource Muted}" Margin="0,2,0,18"/>
+
+            <Grid>
+              <TextBlock Text="Moteur de signatures" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding SignatureSummary}" HorizontalAlignment="Right" Style="{StaticResource Muted}"/>
+            </Grid>
+            <ItemsControl ItemsSource="{Binding SignatureBars}" Height="56" Margin="0,8,0,18">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate><Border Height="{Binding}" Margin="2,0" VerticalAlignment="Bottom" CornerRadius="3" Background="#B8C0E8"/></DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid>
+              <TextBlock Text="Moteur IA" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding AiSummary}" HorizontalAlignment="Right" Foreground="#8FA3FF" FontSize="12"/>
+            </Grid>
+            <ItemsControl ItemsSource="{Binding AiBars}" Height="56" Margin="0,8,0,18">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate><Border Height="{Binding}" Margin="2,0" VerticalAlignment="Bottom" CornerRadius="3" Background="{DynamicResource BlueBrush}"/></DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+              <TextBlock Style="{StaticResource Muted}" FontSize="11"
+                         Text="Une prédiction de l'IA est une estimation, pas une preuve : les décisions finales restent les vôtres."/>
+            </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Historique -->
+      <Border Style="{StaticResource Card}" Margin="0,6,0,0">
+        <StackPanel>
+          <TextBlock Text="Historique des analyses" Style="{StaticResource H2}" Margin="0,0,0,14"/>
+          <views:HistoryTable ItemsSource="{Binding History}"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

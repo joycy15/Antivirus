@@ -1,0 +1,49 @@
+<UserControl x:Class="Antivirus.UI.Views.ProtectionView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,24,28,28">
+      <TextBlock Text="Protection en temps réel" Style="{StaticResource H1}"/>
+      <TextBlock Text="Surveillance des dossiers choisis : chaque fichier créé ou modifié est analysé automatiquement." Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
+
+      <Border Style="{StaticResource Card}" Margin="0,22,0,0">
+        <Grid>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{Binding StatusText}" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="Les analyses sont lancées avec une file d'attente et un anti-rebond." Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+          </StackPanel>
+          <Button Content="{Binding ToggleText}" Command="{Binding ToggleCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"/>
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+        <StackPanel>
+          <Grid Margin="0,0,0,14">
+            <TextBlock Text="Dossiers surveillés" Style="{StaticResource H2}"/>
+            <Button Content="Ajouter un dossier" Command="{Binding AddFolderCommand}" Style="{StaticResource GhostButton}" HorizontalAlignment="Right" Padding="14,8"/>
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Folders}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Style="{StaticResource InnerCard}" Margin="0,0,0,8" Padding="14,10">
+                  <Grid>
+                    <TextBlock Text="{Binding}" FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,120,0"/>
+                    <Button Content="Retirer" HorizontalAlignment="Right" Style="{StaticResource DangerButton}" Padding="12,6"
+                            Command="{Binding DataContext.RemoveFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+        <StackPanel>
+          <TextBlock Text="Limites à connaître" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+          <TextBlock Style="{StaticResource Muted}" FontSize="13"
+                     Text="La surveillance peut manquer des événements et ne bloque pas l'exécution d'un fichier avant son lancement : elle seule ne constitue pas une protection complète du système."/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
