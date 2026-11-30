@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Antivirus.Core/Antivirus.Core.csproj" />
+    <Project Path="src/Antivirus.Signatures/Antivirus.Signatures.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Antivirus.Signatures.Tests/Antivirus.Signatures.Tests.csproj" />
+  </Folder>
+</Solution>
