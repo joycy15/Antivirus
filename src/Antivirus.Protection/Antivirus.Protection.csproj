@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- Remettre à true une fois la compilation validée sur le poste de Dev 3 : le code adapté au Core commun
+         n'a pas pu être compilé là où il a été écrit. -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Antivirus.Core\Antivirus.Core.csproj" />
+  </ItemGroup>
+</Project>

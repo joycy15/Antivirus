@@ -2,6 +2,12 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Markup;
 using Antivirus.Core;
+using Antivirus.Protection;
+using Antivirus.Services;
+using Antivirus.Signatures.Database;
+using Antivirus.Signatures.Engine;
+using Antivirus.Signatures.Hashing;
+using Antivirus.Signatures.Heuristics;
 using Antivirus.UI.Mocks;
 using Antivirus.UI.Services;
 using Antivirus.UI.ViewModels;
@@ -25,6 +31,9 @@ public partial class App : Application
 
         _provider = ConfigureServices().BuildServiceProvider();
         _provider.GetRequiredService<MainWindow>().Show();
+
+        // Protection en temps réel : démarre avec l'application (surveille Téléchargements et Bureau).
+        _provider.GetRequiredService<IFileMonitor>().Start();
     }
 
     private static IServiceCollection ConfigureServices()
@@ -32,20 +41,67 @@ public partial class App : Application
         var s = new ServiceCollection();
 
         // ============================================================================
-        //  SEUL ENDROIT où les mocks sont nommés (étape 9 : remplacer par les vrais
-        //  services, par ex. s.AddSingleton<IScanOrchestrator, ScanOrchestrator>();).
-        //  Aucun ViewModel n'est modifié.
+        //  SEUL ENDROIT où les services réels (et le dernier mock) sont nommés.
+        //  Aucun ViewModel n'est modifié : ils ne connaissent que les interfaces du Core.
         // ============================================================================
-        s.AddSingleton<ISignatureEngine, MockSignatureEngine>();
+        string dataDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AntivirusAI");
+        Directory.CreateDirectory(dataDir);
+
+        // --- Dev 1 : moteur de signatures + heuristique -------------------------------------------------
+        var eventRelay = new ForwardingEventSink();
+        var signatureStore = new SignatureStore(Path.Combine(dataDir, "signatures.db"));
+        Task.Run(() => signatureStore.InitializeAsync()).GetAwaiter().GetResult();
+
+        var hasher = new Sha256FileHasher();
+        ISignatureEngine signatureEngine = new CompositeSignatureEngine(
+            new SignatureEngine(signatureStore, hasher, eventRelay),
+            new HeuristicEngine(hasher, eventRelay));
+
+        // --- Dev 5 : orchestrateur, journal miniSOC, incidents, historique ------------------------------
+        // Pas de moteur IA réel pour l'instant (Dev 2) : l'orchestrateur travaille en « mode dégradé ».
+        var services = new AntivirusServicesContainer(signatureEngine, aiEngine: null, dataDirectory: dataDir);
+        eventRelay.Target = services.EventSink;
+
+        // --- Dev 3 : quarantaine chiffrée et surveillance temps réel ------------------------------------
+        var encryptedQuarantine = new EncryptedQuarantineManager(
+            Path.Combine(dataDir, "Quarantine"), new DpapiQuarantineKeyProvider());
+        var quarantine = new HistoryAwareQuarantineManager(encryptedQuarantine, services.HistoryStore);
+
+        string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var monitor = new FileMonitor(
+            signatureEngine, quarantine, services.EventSink,
+            folders: new[] { Path.Combine(userProfile, "Downloads"), Path.Combine(userProfile, "Desktop") });
+
+        monitor.AlertRaised += async (_, alert) =>
+        {
+            try
+            {
+                await services.HistoryStore.RecordThreatAsync(
+                    alert, fromSignature: alert.Level == ThreatLevel.Critique, fromAi: false);
+            }
+            catch
+            {
+                // L'historique ne doit jamais faire planter la surveillance.
+            }
+        };
+
+        s.AddSingleton<ISignatureEngine>(signatureEngine);
+        s.AddSingleton<IScanOrchestrator>(new RecordingScanOrchestrator(services.Orchestrator, services.HistoryStore));
+        s.AddSingleton<IFileMonitor>(_ => monitor);
+        s.AddSingleton<IQuarantineManager>(quarantine);
+        s.AddSingleton<IUpdateService>(new SignatureDatabaseUpdateService(
+            signatureStore,
+            Path.Combine(dataDir, "signatures.db"),
+            Path.Combine(dataDir, "signatures.txt"),
+            services.EventSink));
+        s.AddSingleton<IScanHistory>(services.History);
+        s.AddSingleton<ISecurityEventSink>(services.EventSink);
+        s.AddSingleton<ICorrelationEngine>(services.Correlation);
+        s.AddSingleton<IIncidentStore>(services.IncidentStore);
+
+        // Encore simulé : à remplacer par le moteur de Dev 2 (Antivirus.AI) une fois intégré.
         s.AddSingleton<IAiEngine, MockAiEngine>();
-        s.AddSingleton<IScanOrchestrator, MockScanOrchestrator>();
-        s.AddSingleton<IFileMonitor, MockFileMonitor>();
-        s.AddSingleton<IQuarantineManager, MockQuarantineManager>();
-        s.AddSingleton<IUpdateService, MockUpdateService>();
-        s.AddSingleton<IScanHistory, MockScanHistory>();
-        s.AddSingleton<ISecurityEventSink, MockSecurityEventSink>();
-        s.AddSingleton<ICorrelationEngine, MockCorrelationEngine>();
-        s.AddSingleton<IIncidentStore, MockIncidentStore>();
 
         // Services propres à l'interface
         s.AddSingleton<INavigationService, NavigationService>();

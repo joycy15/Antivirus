@@ -1,0 +1,10 @@
+# Signatures de démonstration : une par ligne, au format  sha256;nom;niveau
+# Le niveau est facultatif (Faible, Moyen, Eleve, Critique). Défaut : Critique.
+# La signature EICAR est déjà intégrée à la base, inutile de l'ajouter ici.
+#
+# Exemple d'utilisation pour la démo :
+#   1. Crée un fichier inoffensif :  "demo" | Out-File demo.txt
+#   2. dotnet run --project src\Antivirus.Signatures.Cli -- scan demo.txt   (note le SHA-256 affiché)
+#   3. Ajoute ici une ligne :  <sha256>;Demo.Malware;Critique
+#   4. dotnet run --project src\Antivirus.Signatures.Cli -- import signatures.txt
+#   5. Relance le scan : le fichier est maintenant détecté Critique.
