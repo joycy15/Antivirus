@@ -13,7 +13,12 @@ public partial class AiEngineViewModel : ObservableObject
         ModelName = $"{m.Name} · {m.Version}";
         Status = m.IsLoaded ? "Modèle chargé" : "Modèle indisponible : l'analyse continue en mode dégradé";
         Integrity = m.HashVerified ? "Hash du modèle vérifié" : "Hash du modèle NON vérifié";
-        TrainedAt = m.TrainedAt.ToString("d MMMM yyyy", Formatters.Fr);
+
+        // Pas de date d'entraînement connue (aucun modèle chargé) : on n'affiche pas « 1 janvier 0001 ».
+        TrainedAt = m.TrainedAt == DateTime.MinValue
+            ? "— (aucun modèle entraîné chargé)"
+            : Formatters.ToLocal(m.TrainedAt).ToString("d MMMM yyyy", Formatters.Fr);
+
         Dataset = m.DatasetName;
         Counts = $"{Formatters.Number(m.BenignCount)} bénins · {Formatters.Number(m.MalwareCount)} malveillants";
         Precision = Formatters.Percent(m.Precision);

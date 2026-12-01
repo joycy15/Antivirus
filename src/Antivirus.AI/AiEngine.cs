@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
@@ -23,6 +24,7 @@ namespace Antivirus.AI;
 public sealed class AiEngine : IAiEngine
 {
     private const string ModelFileName = "mlnet_model.zip";
+    private const double FallbackMaxScore = 0.55;
 
     private readonly ISecurityEventSink _sink;
     private readonly string? _explicitModelPath;
@@ -31,6 +33,11 @@ public sealed class AiEngine : IAiEngine
     private readonly double _critical;
 
     private readonly object _lock = new();
+
+    // Cache des analyses : un fichier inchangé (même chemin, même taille, même date de modification)
+    // n'est ni relu, ni re-haché, ni re-prédit. Utile pour la protection en temps réel et les analyses répétées.
+    private const int MaxCacheEntries = 20_000;
+    private readonly ConcurrentDictionary<string, CacheEntry> _cache = new(StringComparer.OrdinalIgnoreCase);
     private bool _loadAttempted;
     private PredictionEngine<AiModelInput, AiModelOutput>? _engine;
     private string? _modelPath;
@@ -88,7 +95,7 @@ public sealed class AiEngine : IAiEngine
     }
 
     public Task<AiPrediction?> PredictAsync(string path, CancellationToken ct = default)
-        => Task.Run(() => Analyse(path)?.Prediction, ct);
+        => Task.Run(() => Inspect(path).Analysis?.Prediction, ct);
 
     public Task<ScanResult> ScanFileAsync(string path, CancellationToken ct = default)
         => Task.Run(() => ScanCore(path, ct), ct);
@@ -119,19 +126,58 @@ public sealed class AiEngine : IAiEngine
 
     private sealed record Analysis(double Score, AiPrediction Prediction);
 
+    /// <summary>Résultat mémorisé pour un fichier : Analysis = null signifie « pas un exécutable PE ».</summary>
+    private sealed record CacheEntry(long Length, long WriteTicks, Analysis? Analysis, string? Sha256);
+
+    private CacheEntry Inspect(string path)
+    {
+        long length = 0, ticks = 0;
+        try
+        {
+            var fi = new FileInfo(path);
+            if (fi.Exists)
+            {
+                length = fi.Length;
+                ticks = fi.LastWriteTimeUtc.Ticks;
+            }
+        }
+        catch
+        {
+            // Fichier inaccessible : on analyse sans cache.
+        }
+
+        if (length > 0 && _cache.TryGetValue(path, out var hit) && hit.Length == length && hit.WriteTicks == ticks)
+        {
+            return hit;
+        }
+
+        var analysis = Analyse(path);
+        string? sha = analysis is null ? null : TryHash(path);
+        var entry = new CacheEntry(length, ticks, analysis, sha);
+
+        if (length > 0)
+        {
+            if (_cache.Count >= MaxCacheEntries) _cache.Clear();
+            _cache[path] = entry;
+        }
+
+        return entry;
+    }
+
     private ScanResult ScanCore(string path, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         var meta = BuildMetadata(path);
 
-        var analysis = Analyse(path);
+        var entry = Inspect(path);
+        var analysis = entry.Analysis;
         if (analysis is null)
         {
             // Pas un exécutable PE (ou illisible) : l'IA ne s'applique pas.
             return new ScanResult(meta, 0, ThreatLevel.Faible, Array.Empty<Evidence>(), false, true);
         }
 
-        meta = meta with { Sha256 = TryHash(path) };
+        meta = meta with { Sha256 = entry.Sha256 };
 
         double score = analysis.Score;
         var level = LevelFor(score);
@@ -199,10 +245,13 @@ public sealed class AiEngine : IAiEngine
         }
 
         // Formule de secours (aucun modèle valide disponible).
+        // Plafonnée à 0,55 : une simple formule n'est pas un modèle entraîné, elle peut signaler un fichier
+        // « Suspect » mais jamais le déclarer « Malveillant ». Sans ce plafond, les installateurs légitimes
+        // très compressés (ex. CodeSetup.exe de VS Code) sortaient à 0,79 et créaient des incidents à tort.
         double wEntropy = Math.Clamp((f.Entropy - 6.5) * 0.35, 0, 0.5);
         double wSections = Math.Clamp((f.SectionCount - 4) * 0.05, 0, 0.2);
         double wSize = Math.Clamp((f.FileSizeLog - 5) * 0.05, 0, 0.15);
-        return Math.Clamp(0.05 + wEntropy + wSections + wSize, 0, 1);
+        return Math.Clamp(0.05 + wEntropy + wSections + wSize, 0, FallbackMaxScore);
     }
 
     private ThreatLevel LevelFor(double score)

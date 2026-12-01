@@ -35,6 +35,13 @@ public abstract partial class ScanViewModel : ObservableObject
     [ObservableProperty] private string _message = "Prêt à analyser.";
     [ObservableProperty] private bool _hasRun;
 
+    // Résumé en clair affiché après l'analyse.
+    [ObservableProperty] private bool _hasExplanation;
+    [ObservableProperty] private string _explanationHeadline = "";
+    [ObservableProperty] private string _explanationDetails = "";
+    [ObservableProperty] private string _explanationActions = "";
+    [ObservableProperty] private string _explanationNote = "";
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     private bool _isRunning;
@@ -50,6 +57,7 @@ public abstract partial class ScanViewModel : ObservableObject
     {
         Results.Clear();
         Percent = 0; FilesScanned = 0; ThreatsFound = 0; CurrentFile = "";
+        HasExplanation = false;
         Message = "Analyse en cours…";
         HasRun = true;
         IsRunning = true;
@@ -68,6 +76,8 @@ public abstract partial class ScanViewModel : ObservableObject
             Message = summary.IsDegraded
                 ? "Analyse terminée en mode dégradé : un moteur est indisponible."
                 : $"Analyse terminée en {Formatters.Duration(summary.Duration)} : {summary.Threats} menace(s) détectée(s).";
+
+            ShowExplanation(summary);
         }
         catch (OperationCanceledException) { Message = "Analyse annulée."; }
         catch (Exception ex) { Message = "Erreur pendant l'analyse : " + ex.Message; }
@@ -76,6 +86,24 @@ public abstract partial class ScanViewModel : ObservableObject
             IsRunning = false;
             _cts?.Dispose();
             _cts = null;
+        }
+    }
+
+    private void ShowExplanation(ScanSummary summary)
+    {
+        try
+        {
+            var explanation = ScanExplainer.Explain(summary);
+            ExplanationHeadline = explanation.Headline;
+            ExplanationDetails = explanation.Details;
+            ExplanationActions = explanation.Actions;
+            ExplanationNote = explanation.Note;
+            HasExplanation = true;
+        }
+        catch
+        {
+            // Le résumé est un confort : une erreur ici ne doit jamais masquer les résultats de l'analyse.
+            HasExplanation = false;
         }
     }
 

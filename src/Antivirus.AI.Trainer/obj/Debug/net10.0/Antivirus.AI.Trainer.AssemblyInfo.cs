@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Antivirus.AI.Trainer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3386bf8f6fb6c2b558abc4c4893f753700ff4fc7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b29864e694a3b1d7d7d493f27941a39213f6eea2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Antivirus.AI.Trainer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Antivirus.AI.Trainer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

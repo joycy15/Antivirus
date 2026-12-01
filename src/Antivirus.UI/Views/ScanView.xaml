@@ -43,6 +43,17 @@
         </StackPanel>
       </Border>
 
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="{Binding HasExplanation, Converter={StaticResource BoolVis}}">
+        <StackPanel>
+          <TextBlock Text="En clair" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+          <TextBlock Text="{Binding ExplanationHeadline}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ExplanationDetails}" Style="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,10,0,0"/>
+          <TextBlock Text="Que faire ?" FontWeight="SemiBold" Margin="0,14,0,4"/>
+          <TextBlock Text="{Binding ExplanationActions}" Style="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding ExplanationNote}" Style="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,12,0,0"/>
+        </StackPanel>
+      </Border>
+
       <Border Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="{Binding HasRun, Converter={StaticResource BoolVis}}">
         <StackPanel>
           <TextBlock Text="Résultats" Style="{StaticResource H2}" Margin="0,0,0,14"/>
