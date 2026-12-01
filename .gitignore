@@ -7,3 +7,7 @@ TestResults/
 *.db
 *.db-shm
 *.db-wal
+
+# Jeu de données d'entraînement (très lourd : ne jamais le commiter).
+# Le modèle entraîné (models/mlnet_model.zip + .sha256 + .metrics.json) lui, DOIT être commité.
+/data/

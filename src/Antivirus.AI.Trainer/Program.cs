@@ -1,6 +1,18 @@
-﻿using Microsoft.ML;
+using Microsoft.ML;
 using Microsoft.ML.Data;
 using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+
+// ----------------------------------------------------------------------------------------------
+//  Antivirus.AI.Trainer
+//    dotnet run --project src\Antivirus.AI.Trainer -- --collect      -> construit data\pe_dataset.csv
+//    dotnet run --project src\Antivirus.AI.Trainer                   -> entraîne et écrit models\mlnet_model.zip
+//                                                                       (+ .sha256 et .metrics.json)
+//    dotnet run --project src\Antivirus.AI.Trainer -- --eval "C:\Windows\System32" [--recursive]
+//                                                                    -> mesure les faux positifs sur des
+//                                                                       exécutables sains (réglage des seuils)
+// ----------------------------------------------------------------------------------------------
 
 var ml = new MLContext(seed: 42);
 
@@ -23,7 +35,10 @@ string FindDataDir()
 
 string dataDir = FindDataDir();
 string csvPath = Path.Combine(dataDir, "pe_dataset.csv");
-string modelsDir = @"D:\MesProgrammesD\Antivirus\models";
+// Le dossier « models » est placé à côté de « data », à la racine du dépôt : le moteur IA
+// le retrouve en remontant les dossiers depuis son exécutable.
+string modelsDir = Environment.GetEnvironmentVariable("ANTIVIRUS_MODELS_DIR")
+    ?? Path.Combine(Directory.GetParent(dataDir)?.FullName ?? Directory.GetCurrentDirectory(), "models");
 Directory.CreateDirectory(modelsDir);
 
 if (args.Contains("--collect"))
@@ -59,6 +74,63 @@ if (args.Contains("--collect"))
     }
     File.WriteAllLines(csvPath, lines);
     Console.WriteLine($"Benins : {b} | Malwares : {m}");
+    return;
+}
+
+if (args.Contains("--eval"))
+{
+    int evalIdx = Array.IndexOf(args, "--eval");
+    string evalFolder = evalIdx + 1 < args.Length && !args[evalIdx + 1].StartsWith("--")
+        ? args[evalIdx + 1]
+        : Environment.GetFolderPath(Environment.SpecialFolder.System);
+    string evalModelFile = Path.Combine(modelsDir, "mlnet_model.zip");
+
+    if (!File.Exists(evalModelFile))
+    {
+        Console.WriteLine($"Modèle introuvable : {evalModelFile} (lance d'abord l'entraînement).");
+        return;
+    }
+
+    var evalModel = ml.Model.Load(evalModelFile, out _);
+    var evalEngine = ml.Model.CreatePredictionEngine<PeInput, PeOutput>(evalModel);
+    var evalOptions = new EnumerationOptions
+    {
+        IgnoreInaccessible = true,
+        RecurseSubdirectories = args.Contains("--recursive")
+    };
+
+    Console.WriteLine($"Évaluation sur des exécutables SAINS : {evalFolder}");
+    var evalScores = new List<(string File, float Score)>();
+    foreach (var evalFile in Directory.EnumerateFiles(evalFolder, "*.exe", evalOptions))
+    {
+        try
+        {
+            if (new FileInfo(evalFile).Length > 50_000_000) continue;
+            var evalFeat = GetFeatures(evalFile);
+            evalScores.Add((evalFile, evalEngine.Predict(evalFeat).Probability));
+        }
+        catch { }
+    }
+
+    if (evalScores.Count == 0)
+    {
+        Console.WriteLine("Aucun exécutable analysé.");
+        return;
+    }
+
+    Console.WriteLine($"Fichiers analysés : {evalScores.Count}");
+    foreach (double evalThreshold in new[] { 0.4, 0.5, 0.7, 0.9 })
+    {
+        int flagged = evalScores.Count(x => x.Score >= evalThreshold);
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture,
+            $"  seuil {evalThreshold:F2} : {flagged} faux positifs ({100.0 * flagged / evalScores.Count:F1} %)"));
+    }
+
+    Console.WriteLine("Les 10 fichiers sains les plus suspectés :");
+    foreach (var top in evalScores.OrderByDescending(x => x.Score).Take(10))
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"  {top.Score:F3}  {top.File}"));
+
+    Console.WriteLine("Si trop de faux positifs : monte ANTIVIRUS_AI_MEDIUM_THRESHOLD / ANTIVIRUS_AI_HIGH_THRESHOLD.");
     return;
 }
 
@@ -103,6 +175,31 @@ Console.WriteLine($"TP={tp} FP={fp} FN={fn} TN={tn}");
 string modelPath = Path.Combine(modelsDir, "mlnet_model.zip");
 ml.Model.Save(model, trainSet.Schema, modelPath);
 Console.WriteLine($"Modele : {modelPath}");
+
+// Empreinte SHA-256 : le moteur IA refuse de charger un modèle dont l'empreinte ne correspond pas.
+string modelSha = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(modelPath)));
+File.WriteAllText(modelPath + ".sha256", modelSha);
+Console.WriteLine($"SHA-256  : {modelSha}");
+
+// Métriques lues par la page « Moteur IA » de l'application.
+var metricsExport = new
+{
+    Version = "1.0-lightgbm",
+    TrainedAt = DateTime.UtcNow,
+    DatasetName = Path.GetFileName(csvPath),
+    BenignCount = allRows.Count(x => !x.Label),
+    MalwareCount = allRows.Count(x => x.Label),
+    Precision = metrics.PositivePrecision,
+    Recall = metrics.PositiveRecall,
+    F1 = metrics.F1Score,
+    TruePositives = (int)tp,
+    FalsePositives = (int)fp,
+    FalseNegatives = (int)fn,
+    TrueNegatives = (int)tn
+};
+string metricsPath = Path.ChangeExtension(modelPath, ".metrics.json");
+File.WriteAllText(metricsPath, JsonSerializer.Serialize(metricsExport, new JsonSerializerOptions { WriteIndented = true }));
+Console.WriteLine($"Métriques : {metricsPath}");
 
 PeInput GetFeatures(string path)
 {
@@ -195,4 +292,10 @@ public class PeInput
     [LoadColumn(2)] public float SectionCount { get; set; }
     [LoadColumn(3)] public float ImportCount { get; set; }
     [LoadColumn(4)] public bool Label { get; set; }
+}
+
+public class PeOutput
+{
+    [ColumnName("PredictedLabel")] public bool PredictedLabel { get; set; }
+    public float Probability { get; set; }
 }
