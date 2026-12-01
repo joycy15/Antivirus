@@ -1,0 +1,58 @@
+<UserControl x:Class="Antivirus.UI.Views.AiEngineView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,24,28,28">
+      <TextBlock Text="Moteur IA" Style="{StaticResource H1}"/>
+      <TextBlock Text="Informations sur le modèle de Machine Learning et ses métriques mesurées." Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
+
+      <Border Style="{StaticResource Card}" Margin="0,22,0,0">
+        <StackPanel>
+          <TextBlock Text="{Binding ModelName}" FontSize="20" FontWeight="Bold" FontFamily="Cascadia Mono, Consolas"/>
+          <TextBlock Text="{Binding Status}" Foreground="#8FA3FF" FontWeight="SemiBold" Margin="0,6,0,0"/>
+          <TextBlock Text="{Binding Integrity}" Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
+          <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13">
+            <Run Text="Entraîné le "/><Run Text="{Binding TrainedAt, Mode=OneWay}"/>
+          </TextBlock>
+          <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13">
+            <Run Text="Jeu de données : "/><Run Text="{Binding Dataset, Mode=OneWay}"/>
+          </TextBlock>
+          <TextBlock Text="{Binding Counts}" Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
+        </StackPanel>
+      </Border>
+
+      <UniformGrid Columns="3" Margin="-6,10,-6,0">
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="Précision" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding Precision}" Style="{StaticResource BigNumber}" Foreground="{DynamicResource AccentBrush}"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="Rappel" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding Recall}" Style="{StaticResource BigNumber}" Foreground="{DynamicResource BlueBrush}"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}" Margin="6" Padding="18">
+          <StackPanel>
+            <TextBlock Text="F1-score" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding F1}" Style="{StaticResource BigNumber}" Foreground="{DynamicResource WarnBrush}"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <Border Style="{StaticResource Card}" Margin="0,6,0,0">
+        <StackPanel>
+          <TextBlock Text="Matrice de confusion (données non vues à l'entraînement)" Style="{StaticResource H2}" Margin="0,0,0,14"/>
+          <UniformGrid Columns="2" Rows="2" MaxWidth="420" HorizontalAlignment="Left">
+            <Border Style="{StaticResource InnerCard}" Margin="4"><StackPanel><TextBlock Text="Vrais positifs" Style="{StaticResource Muted}"/><TextBlock Text="{Binding Tp}" Style="{StaticResource H2}" Foreground="{DynamicResource AccentBrush}"/></StackPanel></Border>
+            <Border Style="{StaticResource InnerCard}" Margin="4"><StackPanel><TextBlock Text="Faux positifs" Style="{StaticResource Muted}"/><TextBlock Text="{Binding Fp}" Style="{StaticResource H2}" Foreground="{DynamicResource WarnBrush}"/></StackPanel></Border>
+            <Border Style="{StaticResource InnerCard}" Margin="4"><StackPanel><TextBlock Text="Faux négatifs" Style="{StaticResource Muted}"/><TextBlock Text="{Binding Fn}" Style="{StaticResource H2}" Foreground="{DynamicResource DangerBrush}"/></StackPanel></Border>
+            <Border Style="{StaticResource InnerCard}" Margin="4"><StackPanel><TextBlock Text="Vrais négatifs" Style="{StaticResource Muted}"/><TextBlock Text="{Binding Tn}" Style="{StaticResource H2}" Foreground="{DynamicResource AccentBrush}"/></StackPanel></Border>
+          </UniformGrid>
+          <TextBlock Style="{StaticResource Muted}" Margin="0,14,0,0"
+                     Text="Une prédiction de l'IA est une estimation, pas une preuve. Sa qualité dépend du jeu de données, dont les limites sont documentées dans le dépôt."/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
