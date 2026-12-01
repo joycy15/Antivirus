@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AIShield")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f6ad5890965c5dcfb574f411a1e1e7ead75b6e7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+19de06c41645853bcf239156db00a38d582a31eb")]
 [assembly: System.Reflection.AssemblyProductAttribute("AIShield")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AIShield")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

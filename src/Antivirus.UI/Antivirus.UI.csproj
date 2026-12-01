@@ -1,21 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
-    <RootNamespace>Antivirus.UI</RootNamespace>
-    <AssemblyName>AIShield</AssemblyName>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Antivirus.Core\Antivirus.Core.csproj" />
-    <ProjectReference Include="..\Antivirus.Services\Antivirus.Services.csproj" />
-    <ProjectReference Include="..\Antivirus.Signatures\Antivirus.Signatures.csproj" />
-    <ProjectReference Include="..\Antivirus.Protection\Antivirus.Protection.csproj" />
-  </ItemGroup>
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<RootNamespace>Antivirus.UI</RootNamespace>
+		<AssemblyName>AIShield</AssemblyName>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Antivirus.Core\Antivirus.Core.csproj" />
+		<ProjectReference Include="..\Antivirus.AI\Antivirus.AI.csproj" />
+		<ProjectReference Include="..\Antivirus.Services\Antivirus.Services.csproj" />
+		<ProjectReference Include="..\Antivirus.Signatures\Antivirus.Signatures.csproj" />
+		<ProjectReference Include="..\Antivirus.Protection\Antivirus.Protection.csproj" />
+	</ItemGroup>
 </Project>

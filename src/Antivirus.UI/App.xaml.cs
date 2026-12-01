@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Markup;
+using Antivirus.AI;
 using Antivirus.Core;
 using Antivirus.Protection;
 using Antivirus.Services;
@@ -8,7 +9,6 @@ using Antivirus.Signatures.Database;
 using Antivirus.Signatures.Engine;
 using Antivirus.Signatures.Hashing;
 using Antivirus.Signatures.Heuristics;
-using Antivirus.UI.Mocks;
 using Antivirus.UI.Services;
 using Antivirus.UI.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,7 +41,7 @@ public partial class App : Application
         var s = new ServiceCollection();
 
         // ============================================================================
-        //  SEUL ENDROIT où les services réels (et le dernier mock) sont nommés.
+        //  SEUL ENDROIT où les services sont nommés.
         //  Aucun ViewModel n'est modifié : ils ne connaissent que les interfaces du Core.
         // ============================================================================
         string dataDir = Path.Combine(
@@ -58,9 +58,11 @@ public partial class App : Application
             new SignatureEngine(signatureStore, hasher, eventRelay),
             new HeuristicEngine(hasher, eventRelay));
 
+        // --- Dev 2 : moteur IA --------------------------------------------------------------------------
+        IAiEngine aiEngine = new AiEngine(eventRelay);
+
         // --- Dev 5 : orchestrateur, journal miniSOC, incidents, historique ------------------------------
-        // Pas de moteur IA réel pour l'instant (Dev 2) : l'orchestrateur travaille en « mode dégradé ».
-        var services = new AntivirusServicesContainer(signatureEngine, aiEngine: null, dataDirectory: dataDir);
+        var services = new AntivirusServicesContainer(signatureEngine, aiEngine, dataDirectory: dataDir);
         eventRelay.Target = services.EventSink;
 
         // --- Dev 3 : quarantaine chiffrée et surveillance temps réel ------------------------------------
@@ -87,6 +89,7 @@ public partial class App : Application
         };
 
         s.AddSingleton<ISignatureEngine>(signatureEngine);
+        s.AddSingleton<IAiEngine>(aiEngine);
         s.AddSingleton<IScanOrchestrator>(new RecordingScanOrchestrator(services.Orchestrator, services.HistoryStore));
         s.AddSingleton<IFileMonitor>(_ => monitor);
         s.AddSingleton<IQuarantineManager>(quarantine);
@@ -99,9 +102,6 @@ public partial class App : Application
         s.AddSingleton<ISecurityEventSink>(services.EventSink);
         s.AddSingleton<ICorrelationEngine>(services.Correlation);
         s.AddSingleton<IIncidentStore>(services.IncidentStore);
-
-        // Encore simulé : à remplacer par le moteur de Dev 2 (Antivirus.AI) une fois intégré.
-        s.AddSingleton<IAiEngine, MockAiEngine>();
 
         // Services propres à l'interface
         s.AddSingleton<INavigationService, NavigationService>();
