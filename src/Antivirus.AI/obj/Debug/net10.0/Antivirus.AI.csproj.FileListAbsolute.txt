@@ -1,0 +1,16 @@
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\bin\Debug\net10.0\Antivirus.AI.deps.json
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\bin\Debug\net10.0\Antivirus.AI.dll
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\bin\Debug\net10.0\Antivirus.AI.pdb
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\bin\Debug\net10.0\Antivirus.Core.dll
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\bin\Debug\net10.0\Antivirus.Core.pdb
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.csproj.AssemblyReference.cache
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.GeneratedMSBuildEditorConfig.editorconfig
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.AssemblyInfoInputs.cache
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.AssemblyInfo.cs
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.csproj.CoreCompileInputs.cache
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.sourcelink.json
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antiviru.581FA747.Up2Date
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.dll
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\refint\Antivirus.AI.dll
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\Antivirus.AI.pdb
+D:\MesProgrammesD\Antivirus\src\Antivirus.AI\obj\Debug\net10.0\ref\Antivirus.AI.dll
