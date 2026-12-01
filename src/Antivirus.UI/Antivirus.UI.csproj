@@ -14,5 +14,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Antivirus.Core\Antivirus.Core.csproj" />
+    <ProjectReference Include="..\Antivirus.Services\Antivirus.Services.csproj" />
+    <ProjectReference Include="..\Antivirus.Signatures\Antivirus.Signatures.csproj" />
+    <ProjectReference Include="..\Antivirus.Protection\Antivirus.Protection.csproj" />
   </ItemGroup>
 </Project>

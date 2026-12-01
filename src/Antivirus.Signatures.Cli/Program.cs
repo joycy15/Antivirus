@@ -1,5 +1,4 @@
-using Antivirus.Core.Interfaces;
-using Antivirus.Core.Models;
+using Antivirus.Core;
 using Antivirus.Signatures.Database;
 using Antivirus.Signatures.Engine;
 using Antivirus.Signatures.Hashing;
@@ -78,13 +77,13 @@ async Task<int> ScanAsync(string path)
     int total = 0, threats = 0, degraded = 0;
     foreach (string file in files)
     {
-        ScanResult result = await engine.ScanAsync(file);
+        ScanResult result = await engine.ScanFileAsync(file);
         total++;
 
         if (result.IsDegraded)
         {
             degraded++;
-            Console.WriteLine($"[ILLISIBLE] {file} : {result.ErrorMessage}");
+            Console.WriteLine($"[ILLISIBLE] {file} : {result.Evidence.FirstOrDefault()?.Explanation}");
             continue;
         }
 
@@ -95,8 +94,8 @@ async Task<int> ScanAsync(string path)
 
         WriteLevel(result.Level);
         Console.WriteLine($" {file}  (score {result.Score:0.00})");
-        Console.WriteLine($"          SHA-256 : {result.Sha256}");
-        foreach (Evidence evidence in result.Evidences)
+        Console.WriteLine($"          SHA-256 : {result.File.Sha256}");
+        foreach (Evidence evidence in result.Evidence)
         {
             Console.WriteLine($"          - {evidence.Name} (+{evidence.Weight:0.00}) : {evidence.Explanation}");
         }
@@ -132,7 +131,7 @@ static void PrintUsage()
 /// <summary>Affiche les événements de sécurité (le miniSOC de Dev 5 les enregistrera dans son journal).</summary>
 file sealed class ConsoleEventSink : ISecurityEventSink
 {
-    public void Publish(SecurityEvent securityEvent)
+    public void Emit(SecurityEvent securityEvent)
     {
         Console.ForegroundColor = ConsoleColor.DarkGray;
         Console.WriteLine($"  (événement miniSOC) {securityEvent.Source}/{securityEvent.Type} - {securityEvent.Severity}");

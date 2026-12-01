@@ -1,4 +1,4 @@
-using Antivirus.Core.Models;
+using Antivirus.Core;
 using Microsoft.EntityFrameworkCore;
 
 namespace Antivirus.Signatures.Database;

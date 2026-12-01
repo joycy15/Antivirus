@@ -91,8 +91,10 @@ public partial class DashboardViewModel : ObservableObject, IDisposable
             ThreatsDetail = $"dont {stats.PendingThreats} en attente de décision";
             QuarantineCount = items.Count.ToString();
 
-            if (stats.LastScanAt is { } last)
+            if (stats.LastScanAt is { } lastRaw)
             {
+                // Les services horodatent en UTC : on affiche l'heure locale.
+                var last = Formatters.ToLocal(lastRaw);
                 var type = Formatters.ScanTypeLabel(stats.LastScanType ?? ScanType.Rapide);
                 LastScanTime = last.ToString("HH:mm");
                 LastScanLabel = $"{type} · {Formatters.DayWord(last)}";
@@ -113,7 +115,9 @@ public partial class DashboardViewModel : ObservableObject, IDisposable
                 ? $"{pending} alerte{(pending > 1 ? "s" : "")} attend{(pending > 1 ? "ent" : "")} votre décision."
                 : "Aucune alerte en attente.";
             RealtimeLabel = IsProtected ? "Active" : "Inactive";
-            SignatureLabel = _update.SignaturesDate is { } d ? $"Base du {d.ToString("d MMM yyyy", Formatters.Fr)}" : "Base absente";
+            SignatureLabel = _update.SignaturesDate is { } d
+                ? $"Base du {Formatters.ToLocal(d).ToString("d MMM yyyy", Formatters.Fr)}"
+                : "Base absente";
             AiLabel = _ai.GetModelInfo().IsLoaded ? "Modèle chargé" : "Indisponible (mode dégradé)";
         }
         catch (Exception ex)

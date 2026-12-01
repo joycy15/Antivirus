@@ -64,7 +64,7 @@ public sealed class TimelineRow
 {
     public TimelineRow(SecurityEvent e)
     {
-        Time = e.Date.ToString("HH:mm:ss");
+        Time = Formatters.ToLocal(e.Date).ToString("HH:mm:ss");
         Source = e.Source;
         Type = e.Type;
         Detail = e.Detail;

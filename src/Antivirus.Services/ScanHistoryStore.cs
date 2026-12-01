@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Antivirus.Core;
 
 namespace Antivirus.Services;
@@ -125,6 +125,39 @@ public sealed class ScanHistoryStore : IScanHistory
             }
 
             SaveToDiskLocked();
+        }
+        finally
+        {
+            _mutex.Release();
+        }
+    }
+
+    /// <summary>
+    /// Marque comme « en quarantaine » les menaces enregistrées pour ce fichier
+    /// (appelé quand l'utilisateur isole un fichier depuis l'interface).
+    /// </summary>
+    public async Task MarkQuarantinedAsync(string filePath, CancellationToken ct = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
+        await _mutex.WaitAsync(ct);
+        try
+        {
+            var changed = false;
+            for (var i = 0; i < _state.Threats.Count; i++)
+            {
+                var threat = _state.Threats[i];
+                if (!threat.IsQuarantined
+                    && string.Equals(threat.FilePath, filePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    _state.Threats[i] = threat with { IsQuarantined = true };
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                SaveToDiskLocked();
+            }
         }
         finally
         {

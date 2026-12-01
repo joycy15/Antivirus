@@ -1,5 +1,4 @@
-using Antivirus.Core.Interfaces;
-using Antivirus.Core.Models;
+using Antivirus.Core;
 using Antivirus.Signatures.Database;
 using Antivirus.Signatures.Hashing;
 
@@ -24,7 +23,10 @@ public sealed class SignatureEngine : ISignatureEngine
         _eventSink = eventSink;
     }
 
-    public async Task<ScanResult> ScanAsync(string filePath, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<ScanResult> ScanFolderAsync(string folder, CancellationToken cancellationToken = default)
+        => ScanSupport.ScanFolderAsync(this, folder, cancellationToken);
+
+    public async Task<ScanResult> ScanFileAsync(string filePath, CancellationToken cancellationToken = default)
     {
         string sha256;
         try
@@ -34,14 +36,14 @@ public sealed class SignatureEngine : ISignatureEngine
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
             // L'annulation (OperationCanceledException) n'est volontairement pas interceptée.
-            return new ScanResult(filePath ?? string.Empty, Name, ThreatLevel.Faible, 0.0,
-                Array.Empty<Evidence>(), Sha256: null, IsDegraded: true, ErrorMessage: ex.Message);
+            return ScanSupport.Degraded(filePath, ex.Message);
         }
 
         SignatureEntry? match = await _store.FindAsync(sha256, cancellationToken);
         if (match is null)
         {
-            return new ScanResult(filePath, Name, ThreatLevel.Faible, 0.0, Array.Empty<Evidence>(), sha256);
+            return new ScanResult(ScanSupport.BuildMetadata(filePath, sha256), 0.0, ThreatLevel.Faible,
+                Array.Empty<Evidence>());
         }
 
         var evidence = new Evidence(
@@ -49,10 +51,10 @@ public sealed class SignatureEngine : ISignatureEngine
             1.0,
             $"L'empreinte SHA-256 du fichier correspond à la menace connue « {match.Name} ».");
 
-        _eventSink?.Publish(new SecurityEvent(
+        _eventSink?.Emit(new SecurityEvent(
             DateTime.UtcNow, Name, "SignatureMatch", match.Level, filePath,
             $"{match.Name} (SHA-256 {sha256})"));
 
-        return new ScanResult(filePath, Name, match.Level, 1.0, new[] { evidence }, sha256);
+        return new ScanResult(ScanSupport.BuildMetadata(filePath, sha256), 1.0, match.Level, new[] { evidence });
     }
 }

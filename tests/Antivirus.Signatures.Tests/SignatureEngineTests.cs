@@ -1,6 +1,5 @@
 using System.Security.Cryptography;
-using Antivirus.Core.Interfaces;
-using Antivirus.Core.Models;
+using Antivirus.Core;
 using Antivirus.Signatures.Database;
 using Antivirus.Signatures.Engine;
 using Antivirus.Signatures.Hashing;
@@ -59,10 +58,10 @@ public sealed class SignatureEngineTests : IAsyncLifetime
     {
         string path = CreateFile("fichier inoffensif"u8.ToArray());
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
         Assert.Equal(ThreatLevel.Faible, result.Level);
-        Assert.Empty(result.Evidences);
+        Assert.Empty(result.Evidence);
         Assert.False(result.IsDegraded);
         Assert.Empty(_sink.Events);
     }
@@ -75,13 +74,13 @@ public sealed class SignatureEngineTests : IAsyncLifetime
         string hash = Convert.ToHexStringLower(SHA256.HashData(content));
         await _store.ImportAsync(new[] { $"{hash};Test.Malware;Critique" });
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
         Assert.Equal(ThreatLevel.Critique, result.Level);
         Assert.Equal(1.0, result.Score);
-        Assert.Equal(hash, result.Sha256);
-        Assert.Single(result.Evidences);
-        Assert.Contains("Test.Malware", result.Evidences[0].Explanation);
+        Assert.Equal(hash, result.File.Sha256);
+        Assert.Single(result.Evidence);
+        Assert.Contains("Test.Malware", result.Evidence[0].Explanation);
         var published = Assert.Single(_sink.Events);
         Assert.Equal("SignatureMatch", published.Type);
     }
@@ -89,10 +88,10 @@ public sealed class SignatureEngineTests : IAsyncLifetime
     [Fact]
     public async Task Scan_MissingFile_ReturnsDegradedResultWithoutThrowing()
     {
-        var result = await _engine.ScanAsync(Path.Combine(_dir, "absent.bin"));
+        var result = await _engine.ScanFileAsync(Path.Combine(_dir, "absent.bin"));
 
         Assert.True(result.IsDegraded);
-        Assert.False(string.IsNullOrEmpty(result.ErrorMessage));
+        Assert.False(string.IsNullOrEmpty(result.Evidence[0].Explanation));
         Assert.Equal(ThreatLevel.Faible, result.Level);
     }
 
@@ -103,7 +102,50 @@ public sealed class SignatureEngineTests : IAsyncLifetime
         using var cts = new CancellationTokenSource();
         cts.Cancel();
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => _engine.ScanAsync(path, cts.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => _engine.ScanFileAsync(path, cts.Token));
+    }
+
+    [Fact]
+    public async Task ScanFolder_ReturnsOneResultPerFile_IncludingSubfolders()
+    {
+        string folder = Path.Combine(_dir, "dossier-a-scanner");
+        string subFolder = Path.Combine(folder, "sous-dossier");
+        Directory.CreateDirectory(subFolder);
+        File.WriteAllBytes(Path.Combine(folder, "a.bin"), "a"u8.ToArray());
+        File.WriteAllBytes(Path.Combine(subFolder, "b.bin"), "b"u8.ToArray());
+
+        var results = new List<ScanResult>();
+        await foreach (ScanResult result in _engine.ScanFolderAsync(folder))
+        {
+            results.Add(result);
+        }
+
+        Assert.Equal(2, results.Count);
+        Assert.All(results, r => Assert.Equal(ThreatLevel.Faible, r.Level));
+    }
+
+    [Fact]
+    public async Task ScanFolder_MissingFolder_Throws()
+    {
+        await Assert.ThrowsAsync<DirectoryNotFoundException>(async () =>
+        {
+            await foreach (ScanResult _ in _engine.ScanFolderAsync(Path.Combine(_dir, "inexistant")))
+            {
+            }
+        });
+    }
+
+    [Fact]
+    public async Task Scan_FillsFileMetadata()
+    {
+        byte[] content = "contenu de test"u8.ToArray();
+        string path = CreateFile(content);
+
+        var result = await _engine.ScanFileAsync(path);
+
+        Assert.Equal(path, result.File.Path);
+        Assert.Equal(content.Length, result.File.Size);
+        Assert.Equal(Convert.ToHexStringLower(SHA256.HashData(content)), result.File.Sha256);
     }
 
     [Fact]
@@ -135,6 +177,6 @@ public sealed class SignatureEngineTests : IAsyncLifetime
     private sealed class FakeSink : ISecurityEventSink
     {
         public List<SecurityEvent> Events { get; } = new();
-        public void Publish(SecurityEvent securityEvent) => Events.Add(securityEvent);
+        public void Emit(SecurityEvent securityEvent) => Events.Add(securityEvent);
     }
 }

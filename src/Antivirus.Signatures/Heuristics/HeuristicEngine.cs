@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
-using Antivirus.Core.Interfaces;
-using Antivirus.Core.Models;
+using Antivirus.Core;
+using Antivirus.Signatures.Engine;
 using Antivirus.Signatures.Hashing;
 
 namespace Antivirus.Signatures.Heuristics;
@@ -51,7 +51,10 @@ public sealed class HeuristicEngine : ISignatureEngine
         _eventSink = eventSink;
     }
 
-    public async Task<ScanResult> ScanAsync(string filePath, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<ScanResult> ScanFolderAsync(string folder, CancellationToken cancellationToken = default)
+        => ScanSupport.ScanFolderAsync(this, folder, cancellationToken);
+
+    public async Task<ScanResult> ScanFileAsync(string filePath, CancellationToken cancellationToken = default)
     {
         byte[] sample;
         string sha256;
@@ -62,8 +65,7 @@ public sealed class HeuristicEngine : ISignatureEngine
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            return new ScanResult(filePath ?? string.Empty, Name, ThreatLevel.Faible, 0.0,
-                Array.Empty<Evidence>(), Sha256: null, IsDegraded: true, ErrorMessage: ex.Message);
+            return ScanSupport.Degraded(filePath, ex.Message);
         }
 
         var evidences = Analyze(filePath, sample);
@@ -72,13 +74,13 @@ public sealed class HeuristicEngine : ISignatureEngine
 
         if (level >= ThreatLevel.Moyen)
         {
-            _eventSink?.Publish(new SecurityEvent(
+            _eventSink?.Emit(new SecurityEvent(
                 DateTime.UtcNow, Name, "HeuristicMatch", level, filePath,
                 $"Score {score.ToString("0.00", CultureInfo.InvariantCulture)} : " +
                 string.Join(", ", evidences.Select(e => e.Name))));
         }
 
-        return new ScanResult(filePath, Name, level, score, evidences, sha256);
+        return new ScanResult(ScanSupport.BuildMetadata(filePath, sha256), score, level, evidences);
     }
 
     /// <summary>Applique les règles et renvoie la liste des indices trouvés (testable sans disque).</summary>

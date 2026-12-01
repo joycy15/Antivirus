@@ -1,6 +1,6 @@
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using Antivirus.Core.Interfaces;
-using Antivirus.Core.Models;
+using Antivirus.Core;
 
 namespace Antivirus.Protection;
 
@@ -13,58 +13,74 @@ public sealed class MockScanner : IScanner
     /// <summary>Reconnaît l'échantillon de test EICAR sans avoir à l'écrire sur disque.</summary>
     public static bool IsEicarTestSample(ReadOnlySpan<byte> content) => content.IndexOf(EicarMarker) >= 0;
 
-    public async Task<ScanResult> ScanAsync(string filePath, CancellationToken cancellationToken = default)
+    public async Task<ScanResult> ScanFileAsync(string filePath, CancellationToken cancellationToken = default)
     {
-        var path = Path.GetFullPath(filePath);
+        string path = Path.GetFullPath(filePath);
         if (!File.Exists(path)) throw new FileNotFoundException("Fichier à analyser introuvable.", path);
+
         await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete,
             81920, FileOptions.Asynchronous | FileOptions.SequentialScan);
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        var markerWindow = new byte[EicarMarker.Length];
-        var windowCount = 0;
-        var buffer = new byte[81920];
-        var detected = false;
+        byte[] markerWindow = new byte[EicarMarker.Length];
+        int windowCount = 0;
+        byte[] buffer = new byte[81920];
+        bool detected = false;
         int read;
         while ((read = await stream.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
         {
             hash.AppendData(buffer, 0, read);
-            if (!detected)
+            if (detected) continue;
+
+            for (int i = 0; i < read && !detected; i++)
             {
-                for (var i = 0; i < read && !detected; i++)
+                if (windowCount < markerWindow.Length)
                 {
-                    if (windowCount < markerWindow.Length) markerWindow[windowCount++] = buffer[i];
-                    else
-                    {
-                        Buffer.BlockCopy(markerWindow, 1, markerWindow, 0, markerWindow.Length - 1);
-                        markerWindow[^1] = buffer[i];
-                    }
-                    detected = windowCount == EicarMarker.Length && markerWindow.AsSpan().SequenceEqual(EicarMarker);
+                    markerWindow[windowCount++] = buffer[i];
                 }
+                else
+                {
+                    Buffer.BlockCopy(markerWindow, 1, markerWindow, 0, markerWindow.Length - 1);
+                    markerWindow[^1] = buffer[i];
+                }
+
+                detected = windowCount == EicarMarker.Length && markerWindow.AsSpan().SequenceEqual(EicarMarker);
             }
         }
-        var digest = Convert.ToHexString(hash.GetHashAndReset());
+
+        string digest = Convert.ToHexString(hash.GetHashAndReset());
+        var info = new FileInfo(path);
+        var metadata = new FileMetadata(path, info.Length, info.CreationTime, info.LastWriteTime, digest);
+
         return detected
-            ? new ScanResult(path, "Protection.MockScanner", ThreatLevel.Critique, 1.0,
-                new[] { new Evidence("EICAR", 1.0, "Fichier de test EICAR détecté (signature de démonstration).") }, digest)
-            : new ScanResult(path, "Protection.MockScanner", ThreatLevel.Faible, 0.0, Array.Empty<Evidence>(), digest);
+            ? new ScanResult(metadata, 1.0, ThreatLevel.Critique,
+                new[] { new Evidence("EICAR", 1.0, "Fichier de test EICAR détecté (signature de démonstration).") })
+            : new ScanResult(metadata, 0.0, ThreatLevel.Faible, Array.Empty<Evidence>());
     }
 
-    public async IAsyncEnumerable<ScanResult> ScanDirectoryAsync(string directoryPath,
-        [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public async IAsyncEnumerable<ScanResult> ScanFolderAsync(string folder,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var root = Path.GetFullPath(directoryPath);
+        string root = Path.GetFullPath(folder);
         if (!Directory.Exists(root)) throw new DirectoryNotFoundException(root);
-        foreach (var file in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
+
+        foreach (string file in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
         {
             cancellationToken.ThrowIfCancellationRequested();
             ScanResult result;
-            try { result = await ScanAsync(file, cancellationToken).ConfigureAwait(false); }
+            try
+            {
+                result = await ScanFileAsync(file, cancellationToken).ConfigureAwait(false);
+            }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                result = new ScanResult(file, "Protection.MockScanner", ThreatLevel.Moyen, 0.0,
+                result = new ScanResult(
+                    new FileMetadata(file, 0, DateTime.MinValue, DateTime.MinValue, null),
+                    0.0,
+                    ThreatLevel.Moyen,
                     new[] { new Evidence("ScanFailed", 0, $"Fichier ignoré après une erreur de lecture : {ex.Message}") },
-                    IsDegraded: true, ErrorMessage: ex.Message);
+                    IsDegraded: true);
             }
+
             yield return result;
         }
     }

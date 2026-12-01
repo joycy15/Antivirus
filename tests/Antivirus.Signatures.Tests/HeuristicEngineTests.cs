@@ -1,7 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
-using Antivirus.Core.Interfaces;
-using Antivirus.Core.Models;
+using Antivirus.Core;
 using Antivirus.Signatures.Database;
 using Antivirus.Signatures.Engine;
 using Antivirus.Signatures.Hashing;
@@ -46,12 +45,12 @@ public sealed class HeuristicEngineTests : IDisposable
     {
         string path = Create("notes.txt", Text("Bonjour, ceci est une note de cours."));
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
         Assert.Equal(ThreatLevel.Faible, result.Level);
-        Assert.Empty(result.Evidences);
+        Assert.Empty(result.Evidence);
         Assert.False(result.IsDegraded);
-        Assert.NotNull(result.Sha256);
+        Assert.NotNull(result.File.Sha256);
     }
 
     [Fact]
@@ -60,9 +59,9 @@ public sealed class HeuristicEngineTests : IDisposable
         byte[] content = Text("MZ" + new string('A', 200));
         string path = Create("photo.jpg", content);
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
-        Assert.Contains(result.Evidences, e => e.Name == "Exécutable déguisé");
+        Assert.Contains(result.Evidence, e => e.Name == "Exécutable déguisé");
         Assert.True(result.Level >= ThreatLevel.Moyen);
     }
 
@@ -71,9 +70,9 @@ public sealed class HeuristicEngineTests : IDisposable
     {
         string path = Create("facture.pdf.exe", Text("contenu quelconque"));
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
-        Assert.Contains(result.Evidences, e => e.Name == "Double extension");
+        Assert.Contains(result.Evidence, e => e.Name == "Double extension");
         Assert.True(result.Level >= ThreatLevel.Moyen);
     }
 
@@ -83,9 +82,9 @@ public sealed class HeuristicEngineTests : IDisposable
         byte[] random = RandomNumberGenerator.GetBytes(100_000);
         string path = Create("packed.exe", random);
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
-        Assert.Contains(result.Evidences, e => e.Name == "Entropie élevée");
+        Assert.Contains(result.Evidence, e => e.Name == "Entropie élevée");
     }
 
     [Fact]
@@ -94,9 +93,9 @@ public sealed class HeuristicEngineTests : IDisposable
         string script = "powershell -EncodedCommand AAAA ; [Convert]::FromBase64String('x')";
         string path = Create("run.ps1", Text(script));
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
-        Assert.Contains(result.Evidences, e => e.Name == "Script encodé");
+        Assert.Contains(result.Evidence, e => e.Name == "Script encodé");
         Assert.True(result.Level >= ThreatLevel.Moyen);
     }
 
@@ -106,20 +105,20 @@ public sealed class HeuristicEngineTests : IDisposable
         string script = "vssadmin delete shadows /all /quiet & powershell Invoke-WebRequest http://x -EncodedCommand AAAA";
         string path = Create("evil.bat", Text(script));
 
-        var result = await _engine.ScanAsync(path);
+        var result = await _engine.ScanFileAsync(path);
 
         Assert.Equal(ThreatLevel.Eleve, result.Level);   // plafonné : seule une signature donne Critique
         Assert.InRange(result.Score, 0.5, 1.0);
-        Assert.True(result.Evidences.Count >= 3);
+        Assert.True(result.Evidence.Count >= 3);
     }
 
     [Fact]
     public async Task MissingFile_ReturnsDegradedResult()
     {
-        var result = await _engine.ScanAsync(Path.Combine(_dir, "absent.exe"));
+        var result = await _engine.ScanFileAsync(Path.Combine(_dir, "absent.exe"));
 
         Assert.True(result.IsDegraded);
-        Assert.False(string.IsNullOrEmpty(result.ErrorMessage));
+        Assert.False(string.IsNullOrEmpty(result.Evidence[0].Explanation));
     }
 
     [Fact]
@@ -136,13 +135,12 @@ public sealed class HeuristicEngineTests : IDisposable
         var hasher = new Sha256FileHasher();
         var composite = new CompositeSignatureEngine(new SignatureEngine(store, hasher), new HeuristicEngine(hasher));
 
-        var result = await composite.ScanAsync(path);
+        var result = await composite.ScanFileAsync(path);
 
         Assert.Equal(ThreatLevel.Critique, result.Level);
-        Assert.Equal(CompositeSignatureEngine.Name, result.EngineName);
-        Assert.Contains(result.Evidences, e => e.Name == "Signature connue");
-        Assert.Contains(result.Evidences, e => e.Name == "Commande de sabotage");
-        Assert.Equal(hash, result.Sha256);
+                Assert.Contains(result.Evidence, e => e.Name == "Signature connue");
+        Assert.Contains(result.Evidence, e => e.Name == "Commande de sabotage");
+        Assert.Equal(hash, result.File.Sha256);
     }
 
     [Fact]
