@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "SZ59koaFNfI=",
+  "success": true,
+  "projectFilePath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ZhuanZ（无密码）\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.15\\microsoft.netcore.app.ref.10.0.15.nupkg.sha512",
+    "C:\\Users\\ZhuanZ（无密码）\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.15\\microsoft.windowsdesktop.app.ref.10.0.15.nupkg.sha512",
+    "C:\\Users\\ZhuanZ（无密码）\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.15\\microsoft.aspnetcore.app.ref.10.0.15.nupkg.sha512"
+  ],
+  "logs": []
+}

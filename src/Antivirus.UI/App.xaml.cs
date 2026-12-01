@@ -49,11 +49,8 @@ public partial class App : Application
         Directory.CreateDirectory(dataDir);
 
         // --- Dev 1 : moteur de signatures + heuristique -------------------------------------------------
-        // Les moteurs reçoivent un relais d'événements : le collecteur du miniSOC (Dev 5) n'existe
-        // qu'après la création du conteneur de services, qui lui-même a besoin du moteur.
         var eventRelay = new ForwardingEventSink();
         var signatureStore = new SignatureStore(Path.Combine(dataDir, "signatures.db"));
-        // Task.Run : évite tout blocage du thread d'interface pendant l'ouverture de la base SQLite.
         Task.Run(() => signatureStore.InitializeAsync()).GetAwaiter().GetResult();
 
         var hasher = new Sha256FileHasher();
@@ -76,8 +73,6 @@ public partial class App : Application
             signatureEngine, quarantine, services.EventSink,
             folders: new[] { Path.Combine(userProfile, "Downloads"), Path.Combine(userProfile, "Desktop") });
 
-        // Une alerte temps réel est inscrite dans l'historique des menaces. Seule une signature connue
-        // peut produire le niveau « Critique » : on s'en sert pour compter les détections par signature.
         monitor.AlertRaised += async (_, alert) =>
         {
             try
@@ -105,8 +100,7 @@ public partial class App : Application
         s.AddSingleton<ICorrelationEngine>(services.Correlation);
         s.AddSingleton<IIncidentStore>(services.IncidentStore);
 
-        // Encore simulé : la page « Moteur IA » affiche des valeurs fictives clairement signalées
-        // tant que le Dev 2 n'a pas livré le vrai modèle.
+        // Encore simulé : à remplacer par le moteur de Dev 2 (Antivirus.AI) une fois intégré.
         s.AddSingleton<IAiEngine, MockAiEngine>();
 
         // Services propres à l'interface
