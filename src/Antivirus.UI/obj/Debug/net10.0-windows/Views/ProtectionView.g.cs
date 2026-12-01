@@ -51,7 +51,7 @@ namespace Antivirus.UI.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/AIShield;V1.0.0.0;component/views/protectionview.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/AIShield;component/views/protectionview.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\ProtectionView.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

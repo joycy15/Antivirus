@@ -1,25 +1,32 @@
 {
   "format": 1,
   "restore": {
-    "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj": {}
+    "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj": {}
   },
   "projects": {
-    "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj": {
+    "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj",
+        "projectUniqueName": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj",
         "projectName": "Antivirus.AI.Trainer",
-        "projectPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj",
-        "packagesPath": "C:\\Users\\ZhuanZ（无密码）\\.nuget\\packages\\",
-        "outputPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI.Trainer\\obj\\",
+        "projectPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI.Trainer\\Antivirus.AI.Trainer.csproj",
+        "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
+        "outputPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI.Trainer\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\ZhuanZ（无密码）\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -27,8 +34,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj": {
-                "projectPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj"
+              "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj": {
+                "projectPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj"
               }
             }
           }
@@ -70,24 +77,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
@@ -371,22 +360,29 @@
         }
       }
     },
-    "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj": {
+    "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj",
+        "projectUniqueName": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj",
         "projectName": "Antivirus.AI",
-        "projectPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj",
-        "packagesPath": "C:\\Users\\ZhuanZ（无密码）\\.nuget\\packages\\",
-        "outputPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.AI\\obj\\",
+        "projectPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI\\Antivirus.AI.csproj",
+        "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
+        "outputPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.AI\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\ZhuanZ（无密码）\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -394,8 +390,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj": {
-                "projectPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj"
+              "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj": {
+                "projectPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj"
               }
             }
           }
@@ -437,20 +433,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
@@ -734,22 +716,29 @@
         }
       }
     },
-    "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj": {
+    "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj",
+        "projectUniqueName": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj",
         "projectName": "Antivirus.Core",
-        "projectPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj",
-        "packagesPath": "C:\\Users\\ZhuanZ（无密码）\\.nuget\\packages\\",
-        "outputPath": "D:\\MesProgrammesD\\Antivirus\\src\\Antivirus.Core\\obj\\",
+        "projectPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.Core\\Antivirus.Core.csproj",
+        "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
+        "outputPath": "D:\\Bachelor 2\\C#\\Antivirus\\src\\Antivirus.Core\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\ZhuanZ（无密码）\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -786,20 +775,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[10.0.15, 10.0.15]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
