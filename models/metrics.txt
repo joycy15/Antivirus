@@ -1,0 +1,8 @@
+Precision=0
+Recall=0
+F1=0
+AUC=0.5
+TP=0
+FP=0
+FN=2
+TN=120

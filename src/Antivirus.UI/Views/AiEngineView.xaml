@@ -2,11 +2,63 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel Margin="28,24,28,28">
       <TextBlock Text="Moteur IA" Style="{StaticResource H1}"/>
-      <TextBlock Text="Informations sur le modèle de Machine Learning et ses métriques mesurées." Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
+      <TextBlock Text="Analysez un fichier avec l'IA et consultez les informations du modèle de Machine Learning." Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
 
+      <!-- ===================== Analyse IA d'un fichier ===================== -->
       <Border Style="{StaticResource Card}" Margin="0,22,0,0">
         <StackPanel>
-          <TextBlock Text="{Binding ModelName}" FontSize="20" FontWeight="Bold" FontFamily="Cascadia Mono, Consolas"/>
+          <Grid>
+            <StackPanel>
+              <TextBlock Text="Analyse IA d'un fichier" Style="{StaticResource H2}"/>
+              <TextBlock Text="{Binding EngineMode}" Style="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Button Content="Choisir un fichier…" Command="{Binding AnalyzeFileCommand}" Style="{StaticResource PrimaryButton}"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"/>
+          </Grid>
+
+          <TextBlock Text="{Binding AnalysisMessage}" Style="{StaticResource Muted}" FontSize="13" Margin="0,14,0,0" TextWrapping="Wrap"/>
+
+          <StackPanel Visibility="{Binding HasResult, Converter={StaticResource BoolVis}}" Margin="0,14,0,0">
+            <TextBlock Text="{Binding ResultFile}" Style="{StaticResource Muted}" FontFamily="Cascadia Mono, Consolas" TextWrapping="Wrap"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+              <Border CornerRadius="8" Padding="12,4" Margin="0,0,14,0" VerticalAlignment="Center"
+                      Background="{Binding ResultLevel, Converter={StaticResource LevelBrush}, ConverterParameter=bg}">
+                <TextBlock FontSize="12" FontWeight="SemiBold" Text="{Binding ResultVerdict}"
+                           Foreground="{Binding ResultLevel, Converter={StaticResource LevelBrush}}"/>
+              </Border>
+              <TextBlock VerticalAlignment="Center" Foreground="White" FontSize="15">
+                <Run Text="Score IA : "/><Run Text="{Binding ResultScore, Mode=OneWay}" FontWeight="Bold"/>
+              </TextBlock>
+            </StackPanel>
+
+            <TextBlock Text="{Binding ResultExplanation}" Foreground="White" FontSize="13" TextWrapping="Wrap" Margin="0,12,0,0"/>
+
+            <TextBlock Text="Caractéristiques qui ont influencé la décision" FontWeight="SemiBold" Foreground="White" Margin="0,16,0,8"/>
+            <ItemsControl ItemsSource="{Binding Features}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource InnerCard}" Margin="0,0,0,8" Padding="14,10">
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="White"/>
+                        <TextBlock Text="{Binding Explanation}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                      </StackPanel>
+                      <TextBlock Grid.Column="1" Text="{Binding Weight}" FontFamily="Cascadia Mono, Consolas" Foreground="#8FA3FF" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===================== Informations sur le modèle ===================== -->
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0">
+        <StackPanel>
+          <TextBlock Text="{Binding ModelName}" FontSize="20" FontWeight="Bold" FontFamily="Cascadia Mono, Consolas" Foreground="White" TextWrapping="Wrap"/>
           <TextBlock Text="{Binding Status}" Foreground="#8FA3FF" FontWeight="SemiBold" Margin="0,6,0,0"/>
           <TextBlock Text="{Binding Integrity}" Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13"/>
           <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" FontSize="13">
@@ -49,8 +101,8 @@
             <Border Style="{StaticResource InnerCard}" Margin="4"><StackPanel><TextBlock Text="Faux négatifs" Style="{StaticResource Muted}"/><TextBlock Text="{Binding Fn}" Style="{StaticResource H2}" Foreground="{DynamicResource DangerBrush}"/></StackPanel></Border>
             <Border Style="{StaticResource InnerCard}" Margin="4"><StackPanel><TextBlock Text="Vrais négatifs" Style="{StaticResource Muted}"/><TextBlock Text="{Binding Tn}" Style="{StaticResource H2}" Foreground="{DynamicResource AccentBrush}"/></StackPanel></Border>
           </UniformGrid>
-          <TextBlock Style="{StaticResource Muted}" Margin="0,14,0,0"
-                     Text="Une prédiction de l'IA est une estimation, pas une preuve. Sa qualité dépend du jeu de données, dont les limites sont documentées dans le dépôt."/>
+          <TextBlock Style="{StaticResource Muted}" Margin="0,14,0,0" TextWrapping="Wrap"
+                     Text="Ces métriques sont calculées pendant l'entraînement du modèle. Elles restent à 0 tant qu'aucun modèle entraîné n'est chargé. Une prédiction de l'IA est une estimation, pas une preuve."/>
         </StackPanel>
       </Border>
     </StackPanel>

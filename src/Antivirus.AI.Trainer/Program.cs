@@ -18,19 +18,30 @@ var ml = new MLContext(seed: 42);
 
 string FindDataDir()
 {
+    // Priorité à la variable ANTIVIRUS_DATA_DIR, sinon premier dossier « data » contenant benign ou malware,
+    // en remontant depuis le dossier courant (la racine du dépôt quand on lance depuis PowerShell).
+    string? env = Environment.GetEnvironmentVariable("ANTIVIRUS_DATA_DIR");
+    if (!string.IsNullOrWhiteSpace(env) && Directory.Exists(env)) return env;
+
     var dir = new DirectoryInfo(Directory.GetCurrentDirectory());
     while (dir != null)
     {
         var cand = Path.Combine(dir.FullName, "data");
-        if (Directory.Exists(Path.Combine(cand, "malware")))
+        bool hasBenign = Directory.Exists(Path.Combine(cand, "benign"));
+        bool hasMalware = Directory.Exists(Path.Combine(cand, "malware"));
+        if (hasBenign || hasMalware)
         {
-            int n = Directory.GetFiles(Path.Combine(cand, "malware")).Length;
-            Console.WriteLine($"Data : {cand} -> {n} malwares");
-            if (n >= 10) return cand;
+            int nb = hasBenign ? Directory.GetFiles(Path.Combine(cand, "benign")).Length : 0;
+            int nm = hasMalware ? Directory.GetFiles(Path.Combine(cand, "malware")).Length : 0;
+            Console.WriteLine($"Data : {cand} -> {nb} sains, {nm} malwares");
+            return cand;
         }
         dir = dir.Parent;
     }
-    return @"D:\MesProgrammesD\Antivirus\data";
+
+    var fallback = Path.Combine(Directory.GetCurrentDirectory(), "data");
+    Console.WriteLine($"Aucun dossier data trouvé : utilisation de {fallback}");
+    return fallback;
 }
 
 string dataDir = FindDataDir();
@@ -131,6 +142,78 @@ if (args.Contains("--eval"))
         Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"  {top.Score:F3}  {top.File}"));
 
     Console.WriteLine("Si trop de faux positifs : monte ANTIVIRUS_AI_MEDIUM_THRESHOLD / ANTIVIRUS_AI_HIGH_THRESHOLD.");
+    return;
+}
+
+if (args.Contains("--metrics"))
+{
+    // Mesure un modèle DÉJÀ entraîné (ex. fourni par un autre membre) sur les fichiers locaux
+    // data\benign (sains) et data\malware (malveillants), puis écrit mlnet_model.metrics.json
+    // pour la page « Moteur IA ». Aucun réentraînement : le modèle n'est pas modifié.
+    string metricsModelFile = Path.Combine(modelsDir, "mlnet_model.zip");
+    if (!File.Exists(metricsModelFile))
+    {
+        Console.WriteLine($"Modèle introuvable : {metricsModelFile}");
+        return;
+    }
+
+    var metricsModel = ml.Model.Load(metricsModelFile, out _);
+    var metricsEngine = ml.Model.CreatePredictionEngine<PeInput, PeOutput>(metricsModel);
+
+    int mtp = 0, mfp = 0, mfn = 0, mtn = 0, nBenign = 0, nMalware = 0;
+
+    void Measure(string folder, bool isMalware)
+    {
+        if (!Directory.Exists(folder)) return;
+        foreach (var file in Directory.EnumerateFiles(folder))
+        {
+            try
+            {
+                if (new FileInfo(file).Length > 50_000_000) continue;
+                var head = new byte[2];
+                using (var s = File.OpenRead(file)) { if (s.Read(head, 0, 2) < 2) continue; }
+                if (head[0] != (byte)'M' || head[1] != (byte)'Z') continue; // exécutables PE uniquement
+
+                bool flagged = metricsEngine.Predict(GetFeatures(file)).Probability >= 0.5f;
+                if (isMalware) { nMalware++; if (flagged) mtp++; else mfn++; }
+                else { nBenign++; if (flagged) mfp++; else mtn++; }
+            }
+            catch { }
+        }
+    }
+
+    Measure(Path.Combine(dataDir, "benign"), false);
+    Measure(Path.Combine(dataDir, "malware"), true);
+
+    double mPrecision = mtp + mfp == 0 ? 0 : (double)mtp / (mtp + mfp);
+    double mRecall = mtp + mfn == 0 ? 0 : (double)mtp / (mtp + mfn);
+    double mF1 = mPrecision + mRecall == 0 ? 0 : 2 * mPrecision * mRecall / (mPrecision + mRecall);
+
+    Console.WriteLine($"Sains : {nBenign} | Malveillants : {nMalware}");
+    Console.WriteLine($"Precision: {mPrecision:P2}");
+    Console.WriteLine($"Recall   : {mRecall:P2}");
+    Console.WriteLine($"F1       : {mF1:P2}");
+    Console.WriteLine($"TP={mtp} FP={mfp} FN={mfn} TN={mtn}");
+    if (nMalware == 0) Console.WriteLine("Attention : aucun malware dans data\\malware, le rappel ne peut pas être mesuré.");
+
+    var measured = new
+    {
+        Version = "1.0-lightgbm (Dev 2)",
+        TrainedAt = File.GetLastWriteTimeUtc(metricsModelFile),
+        DatasetName = "Évaluation locale (data\\benign + data\\malware)",
+        BenignCount = nBenign,
+        MalwareCount = nMalware,
+        Precision = mPrecision,
+        Recall = mRecall,
+        F1 = mF1,
+        TruePositives = mtp,
+        FalsePositives = mfp,
+        FalseNegatives = mfn,
+        TrueNegatives = mtn
+    };
+    string measuredPath = Path.ChangeExtension(metricsModelFile, ".metrics.json");
+    File.WriteAllText(measuredPath, JsonSerializer.Serialize(measured, new JsonSerializerOptions { WriteIndented = true }));
+    Console.WriteLine($"Métriques écrites : {measuredPath}");
     return;
 }
 
