@@ -7,6 +7,15 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>Antivirus.UI</RootNamespace>
     <AssemblyName>AIShield</AssemblyName>
+
+    <!-- Identité de l'application (icône du .exe, propriétés du fichier) -->
+    <ApplicationIcon>Assets\aishield.ico</ApplicationIcon>
+    <Product>AIShield</Product>
+    <AssemblyTitle>AIShield - Antivirus intelligent</AssemblyTitle>
+    <Description>Antivirus Windows avec signatures, heuristique, intelligence artificielle (LightGBM), quarantaine chiffrée et miniSOC.</Description>
+    <Company>Projet AIShield - Keyce B2 IA &amp; Big Data</Company>
+    <Copyright>© 2026 Équipe AIShield</Copyright>
+    <Version>1.0.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
@@ -20,9 +29,30 @@
     <ProjectReference Include="..\Antivirus.Protection\Antivirus.Protection.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Logo : icône de la fenêtre et image du menu -->
+    <Resource Include="Assets\aishield.ico" />
+    <Resource Include="Assets\aishield_256.png" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Base de connaissances de l'assistant Shieldy : copiée à côté de AIShield.exe -->
     <None Update="Assistant\knowledge.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+
+    <!-- Modèle d'IA entraîné : copié dans le dossier « models » à côté de AIShield.exe,
+         pour que l'application distribuée le trouve sans le dépôt. -->
+    <None Include="..\..\models\mlnet_model.zip" Link="models\mlnet_model.zip" Condition="Exists('..\..\models\mlnet_model.zip')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+    <None Include="..\..\models\mlnet_model.zip.sha256" Link="models\mlnet_model.zip.sha256" Condition="Exists('..\..\models\mlnet_model.zip.sha256')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+    <None Include="..\..\models\mlnet_model.metrics.json" Link="models\mlnet_model.metrics.json" Condition="Exists('..\..\models\mlnet_model.metrics.json')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
   </ItemGroup>
 </Project>

@@ -12,8 +12,8 @@ TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_O
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\App.xaml
 141427657427
 
-45-1399474177
-243917645643
+59-256792584
+4861835291286
 MainWindow.xaml;Themes\Colors.xaml;Themes\Styles.xaml;Views\AiEngineView.xaml;Views\AlertCard.xaml;Views\AssistantView.xaml;Views\DashboardView.xaml;Views\HistoryTable.xaml;Views\HistoryView.xaml;Views\IncidentsView.xaml;Views\ProtectionView.xaml;Views\QuarantineView.xaml;Views\ScanView.xaml;Views\ThreatsView.xaml;
 
 False

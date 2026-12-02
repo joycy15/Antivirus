@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="AIShield" Height="860" Width="1320" MinWidth="1060" MinHeight="680"
         WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/aishield.ico"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
         FontFamily="Segoe UI Variable, Segoe UI" FontSize="13">
   <Grid>
@@ -15,8 +16,8 @@
     <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
       <DockPanel Margin="14">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,6,0,24">
-          <Path Data="{StaticResource ShieldGeometry}" Width="30" Height="34" Stretch="Uniform"
-                Stroke="{StaticResource ShieldStroke}" StrokeThickness="3" VerticalAlignment="Center"/>
+          <Image Source="pack://application:,,,/Assets/aishield_256.png" Width="36" Height="36"
+                 RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
           <TextBlock Margin="10,0,0,0" FontSize="20" FontWeight="Bold" VerticalAlignment="Center">
             <Run Foreground="{DynamicResource AccentBrush}" Text="AI"/><Run Text="SHIELD"/>
           </TextBlock>

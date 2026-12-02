@@ -136,3 +136,6 @@ D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\AIShield.p
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Antivirus.UI.genruntimeconfig.cache
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\ref\AIShield.dll
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\bin\Debug\net10.0-windows\Assistant\knowledge.json
+D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\bin\Debug\net10.0-windows\models\mlnet_model.zip
+D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\bin\Debug\net10.0-windows\models\mlnet_model.zip.sha256
+D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\bin\Debug\net10.0-windows\models\mlnet_model.metrics.json
