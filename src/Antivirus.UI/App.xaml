@@ -28,6 +28,7 @@
       <DataTemplate DataType="{x:Type vm:QuarantineViewModel}"><views:QuarantineView/></DataTemplate>
       <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><views:HistoryView/></DataTemplate>
       <DataTemplate DataType="{x:Type vm:AiEngineViewModel}"><views:AiEngineView/></DataTemplate>
+      <DataTemplate DataType="{x:Type vm:AssistantViewModel}"><views:AssistantView/></DataTemplate>
       <DataTemplate DataType="{x:Type vm:IncidentsViewModel}"><views:IncidentsView/></DataTemplate>
       <!-- Carte d'alerte réutilisée partout -->
       <DataTemplate DataType="{x:Type vm:AlertItemViewModel}"><views:AlertCard/></DataTemplate>

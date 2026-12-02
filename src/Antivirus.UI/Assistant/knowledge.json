@@ -1,0 +1,1705 @@
+{
+  "version": 1,
+  "description": "Base de connaissances de l'assistant Shieldy. Ajoutez un sujet en copiant un bloc existant. Mots-cles : minuscules, sans accents.",
+  "topics": [
+    {
+      "key": "sql-injection",
+      "title": "l'injection SQL",
+      "category": "web",
+      "keywords": [
+        "injection sql",
+        "sql injection",
+        " sqli "
+      ],
+      "what": "L'injection SQL, c'est une attaque contre les sites web : le pirate tape des commandes spéciales dans un formulaire (connexion, recherche) pour parler directement à la base de données du site.",
+      "how": "Le site range ses informations (clients, mots de passe) dans une base de données. Si le site est mal programmé, ce que tu tapes dans un formulaire est mélangé à ses propres ordres. C'est comme si, au restaurant, tu écrivais sur ta commande « et donne-moi aussi la caisse » et que le serveur obéissait sans réfléchir.",
+      "protect": "C'est surtout le travail des développeurs : utiliser des « requêtes préparées » qui séparent toujours les données des ordres. Côté utilisateur : mots de passe différents sur chaque site, pour limiter les dégâts si un site se fait voler sa base.",
+      "example": "Exemple : en tapant ' OR '1'='1 dans le champ mot de passe d'un site mal protégé, un pirate peut entrer sans connaître le mot de passe."
+    },
+    {
+      "key": "xss",
+      "title": "le cross-site scripting (XSS)",
+      "category": "web",
+      "keywords": [
+        " xss ",
+        "cross site scripting",
+        "cross-site scripting"
+      ],
+      "what": "Le XSS, c'est quand un pirate réussit à cacher un petit programme dans une page d'un site honnête, pour qu'il s'exécute chez les visiteurs.",
+      "how": "Le pirate écrit du code au lieu d'un vrai commentaire (sur un forum, un avis client). Si le site ne le filtre pas, chaque visiteur qui affiche la page exécute ce code, qui peut voler sa connexion. C'est comme un faux panneau collé sur une vraie affiche de la mairie.",
+      "protect": "Pour les développeurs : toujours « nettoyer » ce que tapent les utilisateurs avant de l'afficher. Pour toi : navigateur à jour et méfiance envers les liens bizarres, même sur des sites connus.",
+      "example": "Exemple : un faux commentaire sur un forum vole le cookie de connexion de tous ceux qui le lisent."
+    },
+    {
+      "key": "brute-force",
+      "title": "l'attaque par force brute",
+      "category": "attaque",
+      "keywords": [
+        "force brute",
+        "brute force",
+        "bruteforce",
+        "attaque par dictionnaire",
+        "dictionnaire"
+      ],
+      "what": "L'attaque par force brute, c'est essayer tous les mots de passe possibles jusqu'à trouver le bon.",
+      "how": "Un programme essaie des milliers de mots de passe par seconde : d'abord les plus courants (123456, azerty, motdepasse), puis des combinaisons. C'est comme essayer toutes les clés d'un énorme trousseau sur une serrure : avec un code court, on trouve vite.",
+      "protect": "Utilise un mot de passe long (une phrase) et la double authentification. Les sites sérieux bloquent aussi le compte après plusieurs essais ratés.",
+      "example": "Exemple : un mot de passe de 6 chiffres se trouve en quelques secondes ; une phrase de 25 caractères prendrait des milliards d'années."
+    },
+    {
+      "key": "credential-stuffing",
+      "title": "le bourrage d'identifiants (credential stuffing)",
+      "category": "attaque",
+      "keywords": [
+        "credential stuffing",
+        "bourrage d'identifiants",
+        "reutilisation de mot de passe",
+        "meme mot de passe"
+      ],
+      "what": "Le « credential stuffing », c'est quand un pirate utilise des mots de passe volés sur un site pour essayer d'entrer sur d'autres sites.",
+      "how": "Quand un site se fait pirater, des millions d'e-mails et de mots de passe circulent. Les pirates les essaient automatiquement partout (réseaux sociaux, banques, jeux), car beaucoup de gens utilisent le même mot de passe partout. C'est comme une seule clé qui ouvrirait ta maison, ta voiture et ton casier.",
+      "protect": "Un mot de passe différent pour chaque site (un gestionnaire de mots de passe t'aide), et la double authentification. Vérifie sur haveibeenpwned.com si ton e-mail a fuité.",
+      "example": "Exemple : ton mot de passe d'un petit forum fuite ; quelques jours plus tard, quelqu'un se connecte à ton compte Instagram avec le même."
+    },
+    {
+      "key": "password-spraying",
+      "title": "la pulvérisation de mots de passe",
+      "category": "attaque",
+      "keywords": [
+        "password spraying",
+        "pulverisation"
+      ],
+      "what": "La pulvérisation de mots de passe, c'est essayer un seul mot de passe très courant sur des milliers de comptes différents.",
+      "how": "Au lieu d'essayer beaucoup de mots de passe sur un compte (ce qui le bloquerait), le pirate essaie « Hiver2026! » sur tous les comptes d'une entreprise. Il suffit qu'une personne l'utilise. C'est comme tourner toutes les poignées de porte d'une rue pour en trouver une ouverte.",
+      "protect": "Éviter les mots de passe à la mode (saison + année, nom de l'entreprise + 123) et activer la double authentification.",
+      "example": "Exemple : dans une école, un pirate essaie « Bienvenue2026 » sur tous les comptes élèves et en trouve trois."
+    },
+    {
+      "key": "session-hijacking",
+      "title": "le vol de session",
+      "category": "attaque",
+      "keywords": [
+        "vol de session",
+        "detournement de session",
+        "session hijacking",
+        "vol de cookie"
+      ],
+      "what": "Le vol de session, c'est quand un pirate vole le « badge » qui prouve que tu es déjà connecté à un site, pour entrer à ta place sans mot de passe.",
+      "how": "Quand tu te connectes, le site donne à ton navigateur un petit jeton (un cookie de session). Celui qui possède ce jeton est considéré comme toi. Les voleurs de données (stealers) volent ces jetons : même la double authentification ne protège plus. C'est comme voler le bracelet d'entrée d'un festival.",
+      "protect": "Déconnecte-toi des sites importants quand tu as fini, ne garde pas d'extensions inconnues et fais confiance à l'antivirus contre les stealers. Si ton compte est piraté, utilise « déconnecter toutes les sessions ».",
+      "example": "Exemple : des chaînes YouTube célèbres ont été piratées par vol de cookies, sans que le mot de passe soit connu."
+    },
+    {
+      "key": "dns-spoofing",
+      "title": "l'usurpation DNS",
+      "category": "reseau",
+      "keywords": [
+        "dns spoofing",
+        "usurpation dns",
+        "empoisonnement dns",
+        "dns poisoning"
+      ],
+      "what": "L'usurpation DNS, c'est quand un pirate fausse « l'annuaire » d'Internet pour t'envoyer sur un faux site alors que tu as tapé la bonne adresse.",
+      "how": "Le DNS traduit les noms (google.com) en adresses de serveurs. Si le pirate modifie cette réponse, ton navigateur va chez lui. C'est comme si quelqu'un changeait l'adresse de ton ami dans ton carnet : tu vas sonner chez un inconnu en croyant aller chez lui.",
+      "protect": "Vérifie le cadenas HTTPS et l'adresse, change le mot de passe administrateur de ta box Internet, et garde-la à jour.",
+      "example": "Exemple : un pirate modifie les réglages d'une box Internet mal protégée ; toute la maison est envoyée sur une fausse page de banque."
+    },
+    {
+      "key": "arp-spoofing",
+      "title": "l'usurpation ARP",
+      "category": "reseau",
+      "keywords": [
+        "arp spoofing",
+        "usurpation arp",
+        "arp poisoning",
+        "empoisonnement arp"
+      ],
+      "what": "L'usurpation ARP, c'est une technique pour faire de l'homme du milieu sur un réseau local (Wi-Fi de la maison, de l'école, d'un café).",
+      "how": "Sur un réseau local, les appareils se demandent « qui est la box ? ». Le pirate répond « c'est moi ! » plus vite que la vraie box : tout le trafic passe alors par son ordinateur. C'est comme quelqu'un qui se ferait passer pour le facteur du quartier.",
+      "protect": "Utilise des sites en HTTPS, un VPN sur les réseaux partagés, et évite les opérations sensibles sur un Wi-Fi que tu ne contrôles pas.",
+      "example": "Exemple : dans une salle informatique, un élève utilise cette technique pour voir les sites visités par ses voisins."
+    },
+    {
+      "key": "spoofing",
+      "title": "l'usurpation (spoofing)",
+      "category": "attaque",
+      "keywords": [
+        "spoofing",
+        "usurpation d'adresse",
+        "faux expediteur",
+        "email spoofing",
+        "usurpation"
+      ],
+      "what": "Le « spoofing », c'est se faire passer pour quelqu'un d'autre : une fausse adresse d'expéditeur, un faux numéro de téléphone, un faux nom de site.",
+      "how": "Le pirate falsifie l'information affichée : ton téléphone montre le vrai numéro de ta banque, ou l'e-mail semble venir de ton directeur. Le système affiche ce que le pirate a écrit, sans toujours vérifier. C'est comme une enveloppe sur laquelle on écrit un faux nom d'expéditeur.",
+      "protect": "Ne fais jamais confiance au seul nom affiché : rappelle toi-même le numéro officiel, vérifie l'adresse e-mail complète, et ne donne jamais de code reçu par SMS à quelqu'un qui t'appelle.",
+      "example": "Exemple : un appel affiche le numéro de ta banque ; la voix te demande le code reçu par SMS « pour annuler une fraude ». C'est la fraude."
+    },
+    {
+      "key": "typosquatting",
+      "title": "le typosquatting",
+      "category": "web",
+      "keywords": [
+        "typosquatting",
+        "faute de frappe",
+        "nom de domaine proche",
+        "faux domaine"
+      ],
+      "what": "Le typosquatting, c'est acheter des noms de sites qui ressemblent à des vrais, en comptant sur tes fautes de frappe.",
+      "how": "Le pirate enregistre « gooogle.com », « facebok.com » ou « paypa1.com ». Si tu te trompes d'une lettre, tu arrives sur son faux site, qui peut ressembler parfaitement au vrai. C'est comme un faux magasin installé juste à côté du vrai, avec presque la même enseigne.",
+      "protect": "Utilise des favoris pour tes sites importants, relis l'adresse avant de taper un mot de passe.",
+      "example": "Exemple : « rnicrosoft.com » (r + n) ressemble à « microsoft.com » quand on lit vite."
+    },
+    {
+      "key": "drive-by",
+      "title": "le téléchargement furtif (drive-by download)",
+      "category": "web",
+      "keywords": [
+        "drive by",
+        "drive-by",
+        "telechargement furtif",
+        "site piege"
+      ],
+      "what": "Le « drive-by download », c'est quand un simple passage sur une page web piégée suffit à installer un virus, sans que tu cliques sur rien.",
+      "how": "La page contient un code qui exploite une faille du navigateur ou d'un module (lecteur vidéo, PDF). Si ton logiciel n'est pas à jour, le virus s'installe en silence. C'est comme une flaque de boue invisible : tu marches dessus sans le savoir.",
+      "protect": "Garde ton navigateur et Windows à jour : c'est la protection principale. Évite les sites douteux (streaming illégal, téléchargements piratés).",
+      "example": "Exemple : un site de streaming gratuit affiche une publicité piégée qui installe un mineur de cryptomonnaie."
+    },
+    {
+      "key": "malvertising",
+      "title": "la publicité malveillante (malvertising)",
+      "category": "web",
+      "keywords": [
+        "malvertising",
+        "publicite malveillante",
+        "fausse publicite"
+      ],
+      "what": "Le malvertising, c'est cacher des virus ou des arnaques dans des publicités, parfois affichées sur des sites tout à fait honnêtes.",
+      "how": "Les pirates achètent des espaces publicitaires comme n'importe quel annonceur. Leur pub mène à un faux site, ou contient un code piégé. Même un grand site d'actualité peut l'afficher sans le savoir.",
+      "protect": "Ne clique pas sur les publicités qui font peur ou promettent trop. Un bloqueur de publicités réputé réduit aussi le risque.",
+      "example": "Exemple : une recherche « télécharger VLC » affiche en premier une publicité vers un faux site qui distribue un virus."
+    },
+    {
+      "key": "watering-hole",
+      "title": "l'attaque du point d'eau",
+      "category": "attaque",
+      "keywords": [
+        "point d'eau",
+        "watering hole"
+      ],
+      "what": "L'attaque du point d'eau, c'est quand un pirate piège un site que fréquente un groupe précis de personnes, pour les infecter tous.",
+      "how": "Comme un prédateur qui attend près de la mare où les animaux viennent boire : le pirate repère le site visité par ses cibles (forum d'une profession, site d'une association), le piège, puis attend que ses victimes passent.",
+      "protect": "Mises à jour du navigateur et de Windows, antivirus actif : même un site de confiance peut être compromis.",
+      "example": "Exemple : le site d'un fournisseur d'une usine est piraté pour infecter les ordinateurs des employés qui le consultent."
+    },
+    {
+      "key": "supply-chain",
+      "title": "l'attaque de la chaîne d'approvisionnement",
+      "category": "attaque",
+      "keywords": [
+        "chaine d'approvisionnement",
+        "supply chain",
+        "mise a jour piegee"
+      ],
+      "what": "Une attaque de la chaîne d'approvisionnement, c'est pirater un fournisseur de confiance pour atteindre tous ses clients d'un coup.",
+      "how": "Au lieu d'attaquer mille entreprises, le pirate attaque l'éditeur d'un logiciel qu'elles utilisent toutes, et cache son virus dans une vraie mise à jour. Les clients l'installent en toute confiance. C'est comme empoisonner l'eau à la source plutôt que dans chaque maison.",
+      "protect": "Difficile à éviter pour un particulier. Les entreprises vérifient les signatures des logiciels et surveillent les comportements anormaux, même des logiciels connus.",
+      "example": "Exemple : en 2020, l'attaque SolarWinds a caché un virus dans une mise à jour officielle utilisée par des milliers d'organisations."
+    },
+    {
+      "key": "apt",
+      "title": "une menace persistante avancée (APT)",
+      "category": "attaque",
+      "keywords": [
+        " apt ",
+        "menace persistante",
+        "espionnage d'etat",
+        "groupe de pirates"
+      ],
+      "what": "Une APT, c'est un groupe de pirates très organisé (parfois lié à un État) qui vise une cible précise et reste caché très longtemps dans son réseau.",
+      "how": "Ils entrent discrètement (e-mail piégé ciblé, faille), s'installent, se déplacent d'ordinateur en ordinateur et volent des informations pendant des mois sans se faire remarquer. Ce sont des espions professionnels, pas des voleurs pressés.",
+      "protect": "Les organisations se défendent avec une surveillance continue (un SOC), des mises à jour, des droits limités et l'analyse des comportements anormaux.",
+      "example": "Exemple : un groupe d'espionnage reste deux ans dans le réseau d'un ministère pour lire ses documents."
+    },
+    {
+      "key": "insider",
+      "title": "la menace interne",
+      "category": "attaque",
+      "keywords": [
+        "menace interne",
+        "insider",
+        "employe malveillant"
+      ],
+      "what": "La menace interne, c'est quand le danger vient de l'intérieur : un employé, un élève ou un prestataire qui a déjà des accès.",
+      "how": "Il peut agir par vengeance, par appât du gain, ou simplement par erreur (envoyer un fichier à la mauvaise personne). Comme il a déjà les clés, les protections extérieures ne servent à rien.",
+      "protect": "Donner à chacun seulement les accès dont il a besoin, retirer les accès des personnes qui partent, et garder un journal des actions importantes.",
+      "example": "Exemple : un employé licencié copie la liste des clients avant de partir."
+    },
+    {
+      "key": "smishing",
+      "title": "le smishing (arnaque par SMS)",
+      "category": "arnaque",
+      "keywords": [
+        "smishing",
+        "arnaque sms",
+        "faux sms",
+        "sms frauduleux",
+        "sms bizarre",
+        "sms suspect",
+        " sms "
+      ],
+      "what": "Le smishing, c'est le phishing par SMS : un faux message te pousse à cliquer sur un lien ou à appeler un numéro.",
+      "how": "Le SMS imite un livreur, ta banque, l'opérateur mobile ou les impôts, avec un ton urgent (« colis bloqué », « compte suspendu »). Le lien mène à un faux site qui vole tes informations ou ta carte bancaire.",
+      "protect": "Ne clique pas sur les liens des SMS inattendus : ouvre toi-même l'application ou le site officiel. Les vrais organismes ne demandent pas tes codes par SMS.",
+      "example": "Exemple : « Votre colis n'a pas pu être livré, réglez 2 € de frais ici : bit.ly/… »."
+    },
+    {
+      "key": "vishing",
+      "title": "le vishing (arnaque par téléphone)",
+      "category": "arnaque",
+      "keywords": [
+        "vishing",
+        "arnaque telephonique",
+        "faux conseiller",
+        "faux appel"
+      ],
+      "what": "Le vishing, c'est le phishing par appel téléphonique : quelqu'un se fait passer pour ta banque, la police ou un service technique.",
+      "how": "La personne est polie, pressée et convaincante. Elle connaît parfois déjà ton nom et une partie de tes informations (achetées après une fuite). Elle te demande un code, un virement « de sécurité » ou d'installer un logiciel.",
+      "protect": "Raccroche et rappelle toi-même le numéro officiel. Ne donne jamais un code reçu par SMS, ne fais jamais de virement « pour sécuriser ton argent ».",
+      "example": "Exemple : un « conseiller de la banque » demande le code reçu par SMS pour « bloquer une fraude » : ce code sert en fait à valider un paiement."
+    },
+    {
+      "key": "quishing",
+      "title": "le quishing (QR code piégé)",
+      "category": "arnaque",
+      "keywords": [
+        "quishing",
+        "qr code",
+        "code qr"
+      ],
+      "what": "Le quishing, c'est le phishing caché dans un QR code : tu le scannes et tu arrives sur un faux site.",
+      "how": "Un QR code est une adresse web cachée dans une image : impossible de voir où il mène avant de le scanner. Les pirates en collent sur des parcmètres, des affiches ou les envoient par e-mail.",
+      "protect": "Regarde l'adresse qui s'affiche avant d'ouvrir le lien, méfie-toi des QR codes collés par-dessus un autre, et ne paie jamais via un QR code inattendu.",
+      "example": "Exemple : un faux QR code collé sur un parcmètre mène à un faux site de paiement qui vole ta carte."
+    },
+    {
+      "key": "spear-phishing",
+      "title": "le harponnage (spear phishing)",
+      "category": "arnaque",
+      "keywords": [
+        "spear phishing",
+        "harponnage",
+        "phishing cible",
+        "whaling"
+      ],
+      "what": "Le harponnage, c'est un phishing fait sur mesure pour une personne précise, avec des détails personnels pour paraître crédible.",
+      "how": "Le pirate étudie sa cible (réseaux sociaux, site de l'entreprise) puis écrit un message parfaitement adapté : il cite ton chef, ton projet, ton école. Quand la cible est un grand patron, on parle de « whaling » (pêche à la baleine).",
+      "protect": "Méfie-toi même des messages très personnels s'ils demandent une action urgente (virement, mot de passe, pièce jointe). Vérifie par un autre moyen (appel, en personne).",
+      "example": "Exemple : un e-mail « de ton professeur » cite le vrai nom du cours et demande d'ouvrir « Notes_finales.docm »."
+    },
+    {
+      "key": "ceo-fraud",
+      "title": "la fraude au président",
+      "category": "arnaque",
+      "keywords": [
+        "fraude au president",
+        "faux patron",
+        "faux directeur",
+        "fraude au virement",
+        " bec "
+      ],
+      "what": "La fraude au président, c'est quand un escroc se fait passer pour le patron d'une entreprise pour faire faire un virement urgent et secret.",
+      "how": "Un e-mail ou un appel « du directeur » demande à un comptable un virement confidentiel et urgent (rachat secret, dette à régler). L'urgence et le secret empêchent la victime de vérifier.",
+      "protect": "Toujours vérifier une demande de virement inhabituelle par un autre canal, même si elle semble venir du patron. Les entreprises imposent une double validation des virements.",
+      "example": "Exemple : des entreprises ont perdu des millions d'euros à cause de faux e-mails « du président »."
+    },
+    {
+      "key": "sextortion",
+      "title": "la sextorsion",
+      "category": "arnaque",
+      "keywords": [
+        "sextorsion",
+        "chantage",
+        "webcam piratee",
+        "menace de publier"
+      ],
+      "what": "La sextorsion, c'est un chantage : un escroc prétend avoir des images intimes de toi et menace de les publier si tu ne paies pas.",
+      "how": "Le plus souvent c'est du bluff : un e-mail envoyé à des milliers de personnes affirme « j'ai piraté ta webcam », parfois avec un ancien mot de passe trouvé dans une fuite pour faire peur. Dans d'autres cas, un faux profil manipule la victime pour obtenir des images.",
+      "protect": "Ne paie jamais et ne réponds pas. Change le mot de passe cité. Si des images existent vraiment : garde les preuves, bloque la personne et parles-en tout de suite à un adulte de confiance ou à la police. Ce n'est jamais la faute de la victime.",
+      "example": "Exemple : un e-mail « Je connais ton mot de passe azerty123 et j'ai filmé ta webcam, paie 500 € en bitcoin » : c'est une arnaque de masse."
+    },
+    {
+      "key": "scareware",
+      "title": "le scareware (faux antivirus)",
+      "category": "arnaque",
+      "keywords": [
+        "scareware",
+        "faux antivirus",
+        "fausse alerte virus",
+        "votre pc est infecte"
+      ],
+      "what": "Le scareware, c'est un logiciel ou une page web qui te fait peur avec de fausses alertes (« 37 virus détectés ! ») pour te faire payer ou installer un vrai virus.",
+      "how": "Une page imite une alerte de Windows ou d'un antivirus, avec sirènes et compte à rebours. Elle te pousse à acheter un « nettoyeur » inutile, à appeler un faux support ou à télécharger un programme malveillant.",
+      "protect": "Un site web ne peut pas analyser ton ordinateur. Ferme l'onglet (ou le navigateur avec le Gestionnaire des tâches) et ne rappelle aucun numéro affiché.",
+      "example": "Exemple : en visitant un site, une fenêtre plein écran affiche « Windows Defender : votre PC est bloqué, appelez le 0800… »."
+    },
+    {
+      "key": "tech-support-scam",
+      "title": "l'arnaque au faux support technique",
+      "category": "arnaque",
+      "keywords": [
+        "faux support",
+        "support technique",
+        "faux technicien",
+        "arnaque microsoft",
+        "anydesk",
+        "teamviewer"
+      ],
+      "what": "L'arnaque au faux support technique, c'est un escroc qui se fait passer pour Microsoft, Apple ou ton fournisseur d'accès pour « réparer » ton ordinateur.",
+      "how": "Il te fait installer un logiciel de prise en main à distance (AnyDesk, TeamViewer), fait semblant de trouver des virus, puis te fait payer, installe un vrai virus, ou se connecte à ta banque pendant que tu regardes ailleurs.",
+      "protect": "Microsoft ne t'appelle jamais spontanément. Ne laisse jamais un inconnu prendre le contrôle de ton ordinateur. En cas de doute, raccroche.",
+      "example": "Exemple : « Bonjour, ici le service technique Windows, votre ordinateur envoie des virus sur Internet… »."
+    },
+    {
+      "key": "baiting",
+      "title": "l'appât (clé USB piégée)",
+      "category": "arnaque",
+      "keywords": [
+        "cle usb",
+        "usb piegee",
+        "baiting",
+        "appat",
+        "cle trouvee"
+      ],
+      "what": "L'appât, c'est laisser traîner un objet tentant, comme une clé USB, pour que quelqu'un le branche sur son ordinateur.",
+      "how": "La clé porte une étiquette intrigante (« Salaires 2026 », « Photos privées »). Une fois branchée, elle lance un virus, ou se fait passer pour un clavier qui tape des commandes à toute vitesse. La curiosité fait le reste.",
+      "protect": "Ne branche jamais une clé USB trouvée ou reçue d'un inconnu : apporte-la à l'accueil ou au service informatique.",
+      "example": "Exemple : lors d'une expérience, près de la moitié des clés USB laissées sur un campus ont été branchées par les étudiants qui les ont trouvées."
+    },
+    {
+      "key": "juice-jacking",
+      "title": "le juice jacking (prise USB piégée)",
+      "category": "mobile",
+      "keywords": [
+        "juice jacking",
+        "borne de recharge",
+        "prise usb publique",
+        "chargeur public"
+      ],
+      "what": "Le juice jacking, c'est utiliser une borne de recharge USB publique piégée pour voler des données ou installer un virus sur ton téléphone.",
+      "how": "Un câble USB transporte l'électricité mais aussi des données. Une borne modifiée (aéroport, gare) peut essayer de communiquer avec ton téléphone pendant qu'il charge.",
+      "protect": "Utilise ton propre chargeur sur une prise électrique, ou un câble « charge seulement ». Refuse si ton téléphone demande « faire confiance à cet appareil ».",
+      "example": "Exemple : tu branches ton téléphone dans une borne d'aéroport et il demande « Autoriser l'accès aux données ? » : refuse."
+    },
+    {
+      "key": "deepfake",
+      "title": "le deepfake",
+      "category": "arnaque",
+      "keywords": [
+        "deepfake",
+        "deep fake",
+        "hypertrucage",
+        "fausse video",
+        "fausse voix",
+        "clonage de voix"
+      ],
+      "what": "Un deepfake, c'est une fausse vidéo, photo ou voix créée par intelligence artificielle, qui imite une vraie personne de manière très réaliste.",
+      "how": "L'IA apprend le visage ou la voix de quelqu'un à partir de vraies vidéos, puis génère de nouvelles images où la personne dit ou fait des choses qu'elle n'a jamais faites. Les escrocs s'en servent pour de fausses demandes d'argent ou des fausses informations.",
+      "protect": "Méfie-toi des vidéos ou messages vocaux qui demandent de l'argent en urgence, même avec la voix d'un proche : rappelle-le sur son numéro habituel. Convenez en famille d'un mot de passe secret pour les urgences.",
+      "example": "Exemple : un employé a viré des millions après une visioconférence où tous les « collègues » étaient des deepfakes."
+    },
+    {
+      "key": "identity-theft",
+      "title": "l'usurpation d'identité",
+      "category": "arnaque",
+      "keywords": [
+        "usurpation d'identite",
+        "vol d'identite",
+        "se fait passer pour moi",
+        "faux profil"
+      ],
+      "what": "L'usurpation d'identité, c'est quand quelqu'un utilise tes informations personnelles pour se faire passer pour toi.",
+      "how": "Avec ton nom, ta date de naissance, une photo de ta pièce d'identité ou l'accès à ton e-mail, un escroc peut ouvrir des comptes, faire des achats ou arnaquer tes contacts en ton nom.",
+      "protect": "Ne partage pas de photo de tes papiers sans raison sérieuse, protège ton e-mail (il permet de réinitialiser tous tes comptes) et limite ce que tu publies publiquement. Si ça arrive : porte plainte et préviens tes contacts.",
+      "example": "Exemple : un faux profil avec tes photos demande de l'argent à tes amis « pour une urgence »."
+    },
+    {
+      "key": "cyberbullying",
+      "title": "le cyberharcèlement",
+      "category": "vie-privee",
+      "keywords": [
+        "cyberharcelement",
+        "harcelement en ligne",
+        "harcelement",
+        "moqueries en ligne"
+      ],
+      "what": "Le cyberharcèlement, c'est quand une ou plusieurs personnes s'en prennent à quelqu'un de façon répétée en ligne : moqueries, insultes, rumeurs, photos partagées sans accord.",
+      "how": "Ça se passe sur les réseaux sociaux, les jeux en ligne ou les groupes de messagerie. Comme ça peut continuer jour et nuit et être vu par beaucoup de monde, ça fait très mal.",
+      "protect": "Ne réponds pas, fais des captures d'écran (preuves), bloque et signale les comptes, et parles-en vite à un adulte de confiance. En France, le numéro 3018 est gratuit et anonyme. Ce n'est jamais la faute de la victime.",
+      "example": "Exemple : un groupe crée un faux compte pour se moquer d'un élève : on signale le compte et on prévient un adulte."
+    },
+    {
+      "key": "romance-scam",
+      "title": "l'arnaque aux sentiments",
+      "category": "arnaque",
+      "keywords": [
+        "arnaque aux sentiments",
+        "arnaque amoureuse",
+        "brouteur",
+        "romance scam"
+      ],
+      "what": "L'arnaque aux sentiments, c'est quand un escroc crée une fausse relation amicale ou amoureuse en ligne pour finir par demander de l'argent.",
+      "how": "Il discute pendant des semaines, se montre très attentionné, puis invente une urgence (hôpital, billet d'avion, douane). Les photos du profil sont souvent volées à quelqu'un d'autre.",
+      "protect": "Ne jamais envoyer d'argent à quelqu'un rencontré seulement en ligne. Une recherche d'image inversée permet souvent de retrouver les vraies photos.",
+      "example": "Exemple : un « militaire en mission à l'étranger » demande de payer ses frais pour venir te voir."
+    },
+    {
+      "key": "fake-shop",
+      "title": "les faux sites marchands",
+      "category": "arnaque",
+      "keywords": [
+        "faux site marchand",
+        "faux magasin",
+        "boutique arnaque",
+        "prix trop bas"
+      ],
+      "what": "Un faux site marchand ressemble à une vraie boutique, mais ne livre jamais rien et vole ton argent ou ta carte bancaire.",
+      "how": "Il attire avec des prix incroyables (consoles à -80 %), des publicités sur les réseaux sociaux et de faux avis. Après le paiement, plus aucune nouvelle.",
+      "protect": "Méfie-toi des prix trop beaux, vérifie l'ancienneté du site et les avis sur d'autres sites, et préfère les paiements protégés.",
+      "example": "Exemple : une PlayStation à 89 € sur une boutique inconnue vue dans une publicité Instagram."
+    },
+    {
+      "key": "fileless",
+      "title": "le malware sans fichier",
+      "category": "malware",
+      "keywords": [
+        "sans fichier",
+        "fileless",
+        "en memoire"
+      ],
+      "what": "Un malware sans fichier, c'est un virus qui ne s'enregistre pas sur le disque mais vit dans la mémoire de l'ordinateur, en utilisant les outils de Windows.",
+      "how": "Il utilise des programmes normaux de Windows (comme PowerShell) pour exécuter ses ordres directement en mémoire. Comme il n'y a pas de fichier à examiner, les signatures classiques ne le voient pas. C'est comme un cambrioleur qui utilise les outils de ta propre cuisine.",
+      "protect": "Mises à jour, antivirus avec surveillance des comportements, et prudence avec les pièces jointes et macros.",
+      "example": "Exemple : un document Word lance une commande PowerShell encodée qui télécharge un programme et l'exécute directement en mémoire."
+    },
+    {
+      "key": "macro",
+      "title": "le virus de macro (document Office piégé)",
+      "category": "malware",
+      "keywords": [
+        "macro",
+        "document word",
+        "fichier excel",
+        " docm ",
+        " xlsm ",
+        "office piege"
+      ],
+      "what": "Un virus de macro, c'est un document Word ou Excel qui contient un petit programme caché (une macro) qui s'exécute quand tu l'autorises.",
+      "how": "Le document affiche un faux message : « Activez le contenu pour voir la facture ». Si tu cliques, la macro se lance et télécharge un vrai virus. Le document lui-même n'avait l'air de rien.",
+      "protect": "Ne clique jamais sur « Activer le contenu » ou « Activer les macros » dans un document reçu par e-mail. Les extensions .docm et .xlsm indiquent un document avec macros.",
+      "example": "Exemple : Emotet se propageait par de faux documents Word « Facture » qui demandaient d'activer les macros."
+    },
+    {
+      "key": "polymorphic",
+      "title": "le virus polymorphe",
+      "category": "malware",
+      "keywords": [
+        "polymorphe",
+        "metamorphe",
+        "qui change de forme"
+      ],
+      "what": "Un virus polymorphe, c'est un virus qui change d'apparence à chaque copie pour ne pas être reconnu.",
+      "how": "Il se rechiffre ou se réécrit différemment à chaque infection : son empreinte (signature) change tout le temps, alors que ce qu'il fait reste le même. C'est comme un cambrioleur qui change de déguisement à chaque fois.",
+      "protect": "C'est pour ça qu'un bon antivirus ne compte pas que sur les signatures : l'heuristique et l'IA reconnaissent le comportement et les « symptômes ».",
+      "example": "Exemple : deux copies du même virus ont des empreintes SHA-256 totalement différentes."
+    },
+    {
+      "key": "logic-bomb",
+      "title": "la bombe logique",
+      "category": "malware",
+      "keywords": [
+        "bombe logique",
+        "logic bomb"
+      ],
+      "what": "Une bombe logique, c'est un morceau de code caché qui se déclenche seulement à une date ou dans une situation précise.",
+      "how": "Le programme fonctionne normalement pendant des mois, puis à la date prévue (ou si un employé est supprimé de la liste du personnel), il efface des fichiers ou sabote le système.",
+      "protect": "Contrôler le code des logiciels internes, limiter les droits de chacun et garder des sauvegardes.",
+      "example": "Exemple : un informaticien programme l'effacement d'une base de données le jour où son compte est désactivé."
+    },
+    {
+      "key": "dropper",
+      "title": "le dropper / downloader",
+      "category": "malware",
+      "keywords": [
+        "dropper",
+        "downloader",
+        "loader",
+        "telechargeur"
+      ],
+      "what": "Un dropper (ou downloader), c'est un petit programme d'apparence inoffensive dont le seul rôle est d'installer d'autres virus.",
+      "how": "Il arrive en premier, souvent par e-mail. Une fois lancé, il télécharge ou décompresse le « vrai » virus (rançongiciel, voleur). C'est la porte d'entrée : comme un éclaireur qui ouvre la porte au reste de la troupe.",
+      "protect": "Arrêter le dropper, c'est arrêter tout le reste : antivirus, prudence avec les pièces jointes, et l'heuristique qui repère les fonctions de téléchargement.",
+      "example": "Exemple : un fichier « Devis.pdf.exe » télécharge ensuite un rançongiciel depuis Internet."
+    },
+    {
+      "key": "exploit-kit",
+      "title": "le kit d'exploitation",
+      "category": "malware",
+      "keywords": [
+        "exploit kit",
+        "kit d'exploitation"
+      ],
+      "what": "Un kit d'exploitation, c'est une « boîte à outils » de pirate placée sur un site web, qui teste automatiquement les failles de ton navigateur.",
+      "how": "Quand tu visites la page, le kit regarde quelles versions de logiciels tu utilises et lance l'attaque adaptée à une faille non corrigée. Tout se fait en quelques secondes, sans clic.",
+      "protect": "Navigateur, Windows et logiciels à jour : un kit d'exploitation ne peut rien contre un système bien à jour.",
+      "example": "Exemple : le kit « Angler » infectait des milliers d'ordinateurs par jour via des publicités piégées."
+    },
+    {
+      "key": "mobile-malware",
+      "title": "les virus sur téléphone",
+      "category": "mobile",
+      "keywords": [
+        "telephone",
+        "smartphone",
+        "android",
+        "iphone",
+        "mobile",
+        "application piegee",
+        "fausse application",
+        " apk "
+      ],
+      "what": "Oui, les téléphones aussi peuvent avoir des virus : de fausses applications qui volent tes données, envoient des SMS payants ou espionnent.",
+      "how": "Le plus souvent, ils viennent d'applications installées en dehors des magasins officiels (fichiers .apk sur Android), ou de fausses applications qui demandent beaucoup trop d'autorisations (lire les SMS, l'accessibilité…).",
+      "protect": "Installe les applications seulement depuis le Play Store ou l'App Store, regarde les autorisations demandées, fais les mises à jour et méfie-toi des liens reçus par SMS.",
+      "example": "Exemple : une fausse application « lampe torche » demande l'accès à tes SMS et contacts : aucune lampe torche n'en a besoin."
+    },
+    {
+      "key": "spyware-stalkerware",
+      "title": "le stalkerware (logiciel de surveillance d'un proche)",
+      "category": "mobile",
+      "keywords": [
+        "stalkerware",
+        "surveiller mon telephone",
+        "logiciel de surveillance",
+        "espionne mon telephone"
+      ],
+      "what": "Un stalkerware, c'est une application installée en cachette sur le téléphone de quelqu'un pour surveiller ses messages, sa position et ses appels.",
+      "how": "Une personne qui a eu accès au téléphone installe l'application, qui se cache et envoie tout à distance. C'est illégal sans accord.",
+      "protect": "Mets un code de verrouillage que tu ne partages pas, vérifie les applications installées et les autorisations. Si tu penses être surveillé(e), parles-en à un adulte de confiance ou à une association d'aide avant de supprimer l'application.",
+      "example": "Exemple : la batterie se vide très vite et une application inconnue a accès à la localisation et aux SMS."
+    },
+    {
+      "key": "browser-extension",
+      "title": "les extensions de navigateur malveillantes",
+      "category": "web",
+      "keywords": [
+        "extension",
+        "module complementaire",
+        "plugin navigateur",
+        "add-on"
+      ],
+      "what": "Une extension malveillante, c'est un petit module ajouté au navigateur qui espionne ta navigation ou modifie les pages.",
+      "how": "Les extensions peuvent avoir le droit de « lire et modifier toutes les données des sites » : une extension malveillante peut donc voler tes connexions ou ajouter des publicités. Certaines extensions honnêtes sont rachetées puis rendues malveillantes.",
+      "protect": "N'installe que des extensions utiles et très connues, vérifie leurs autorisations, et supprime celles que tu n'utilises plus.",
+      "example": "Exemple : une extension « téléchargeur de vidéos » se met à injecter des publicités dans toutes les pages."
+    },
+    {
+      "key": "cracks",
+      "title": "les logiciels piratés (cracks)",
+      "category": "malware",
+      "keywords": [
+        "crack",
+        "version piratee",
+        "logiciel pirate",
+        "keygen",
+        "jeu pirate",
+        "activateur",
+        " kms "
+      ],
+      "what": "Les logiciels piratés (cracks, keygens, activateurs) sont l'une des sources de virus les plus fréquentes.",
+      "how": "Pour faire marcher le crack, on te demande souvent de désactiver l'antivirus : c'est exactement ce que veut un pirate. Beaucoup de cracks contiennent des voleurs de mots de passe ou des mineurs de cryptomonnaie cachés.",
+      "protect": "Utilise des logiciels officiels, ou des alternatives gratuites et légales (LibreOffice, GIMP, VLC…). Ne désactive jamais l'antivirus à la demande d'un programme.",
+      "example": "Exemple : un « activateur Windows gratuit » demande d'ajouter une exclusion à l'antivirus, puis installe un stealer."
+    },
+    {
+      "key": "double-extension",
+      "title": "la double extension",
+      "category": "defense",
+      "keywords": [
+        "double extension",
+        "pdf.exe",
+        "jpg.exe",
+        "extension cachee",
+        "extensions de fichier"
+      ],
+      "what": "Une double extension, c'est un nom de fichier déguisé comme « facture.pdf.exe » : il a l'air d'un document, mais c'est un programme.",
+      "how": "Windows cache souvent la dernière extension : « facture.pdf.exe » s'affiche « facture.pdf ». Le pirate met même une icône de PDF. Quand tu double-cliques, ce n'est pas un document qui s'ouvre, c'est un programme qui se lance.",
+      "protect": "Affiche les extensions dans l'Explorateur (Affichage → Extensions de noms de fichiers). Un « document » qui finit par .exe, .scr, .bat ou .js est un piège.",
+      "example": "Exemple : « CV_Marie.docx.scr » reçu par e-mail : c'est un programme, pas un CV."
+    },
+    {
+      "key": "sandbox",
+      "title": "le bac à sable (sandbox)",
+      "category": "defense",
+      "keywords": [
+        "sandbox",
+        "bac a sable",
+        "environnement isole",
+        "machine virtuelle",
+        " vm "
+      ],
+      "what": "Un bac à sable, c'est un environnement isolé où l'on peut lancer un programme suspect sans risque pour le vrai ordinateur.",
+      "how": "Le programme croit tourner sur un vrai ordinateur, mais il est enfermé : tout ce qu'il casse reste dans la boîte, qu'on jette ensuite. Les chercheurs observent ainsi ce que fait un virus. Comme regarder un animal dangereux derrière une vitre.",
+      "protect": "Windows propose « Windows Sandbox » sur certaines versions. Pour manipuler de vrais virus, on utilise une machine virtuelle sans accès à ses fichiers personnels.",
+      "example": "Exemple : un analyste lance un fichier suspect dans une machine virtuelle et voit qu'il essaie de chiffrer les documents : c'est un rançongiciel."
+    },
+    {
+      "key": "honeypot",
+      "title": "le pot de miel (honeypot)",
+      "category": "defense",
+      "keywords": [
+        "honeypot",
+        "pot de miel",
+        "leurre"
+      ],
+      "what": "Un pot de miel, c'est un faux ordinateur ou un faux service installé exprès pour attirer les pirates et les observer.",
+      "how": "Il a l'air vulnérable et intéressant, mais il n'a aucune vraie donnée. Tout ce que font les pirates dessus est enregistré : on apprend leurs techniques. Comme un faux coffre-fort piégé pour prendre les voleurs sur le fait.",
+      "protect": "C'est un outil de défenseurs et de chercheurs, pas pour un ordinateur personnel.",
+      "example": "Exemple : un serveur leurre laissé ouvert sur Internet reçoit des milliers de tentatives de connexion par jour."
+    },
+    {
+      "key": "soc",
+      "title": "un SOC (centre des opérations de sécurité)",
+      "category": "defense",
+      "keywords": [
+        " soc ",
+        "minisoc",
+        "centre de securite",
+        " siem ",
+        "centre des operations"
+      ],
+      "what": "Un SOC, c'est l'équipe (et les outils) qui surveille en permanence la sécurité d'une organisation, comme une salle de contrôle de vidéosurveillance.",
+      "how": "Tous les événements de sécurité (alertes antivirus, connexions, erreurs) sont rassemblés dans un outil (un SIEM). Des règles de corrélation relient les événements entre eux pour repérer une vraie attaque et créer un incident. Notre antivirus a un « miniSOC » qui fait ça à petite échelle : c'est la page Incidents.",
+      "protect": "Dans notre application : regarde la page Incidents, lis la chronologie, puis décide (quarantaine, en cours d'analyse, clore).",
+      "example": "Exemple : l'IA signale un fichier suspect ET l'heuristique trouve un indice sur le même fichier : le miniSOC crée l'incident « R2 — Exécutable suspect »."
+    },
+    {
+      "key": "edr",
+      "title": "un EDR",
+      "category": "defense",
+      "keywords": [
+        " edr ",
+        "detection et reponse",
+        " xdr "
+      ],
+      "what": "Un EDR (« Endpoint Detection and Response »), c'est un antivirus nouvelle génération qui surveille en continu ce que font les programmes, pas seulement les fichiers.",
+      "how": "Il enregistre les actions (processus lancés, fichiers modifiés, connexions réseau) et repère les comportements anormaux, puis peut isoler l'ordinateur du réseau automatiquement.",
+      "protect": "Utilisé surtout en entreprise. Pour un particulier, un antivirus à jour avec protection en temps réel suffit.",
+      "example": "Exemple : Word lance PowerShell qui télécharge un fichier : l'EDR trouve cette chaîne anormale et bloque tout."
+    },
+    {
+      "key": "ids",
+      "title": "un IDS / IPS (détection d'intrusion)",
+      "category": "defense",
+      "keywords": [
+        " ids ",
+        " ips ",
+        "detection d'intrusion",
+        "prevention d'intrusion"
+      ],
+      "what": "Un IDS, c'est une alarme du réseau : il observe le trafic et donne l'alerte quand il voit quelque chose qui ressemble à une attaque. Un IPS fait pareil mais bloque aussi.",
+      "how": "Il compare le trafic à des signatures d'attaques connues et à des comportements anormaux (un ordinateur qui teste tous les ports d'un serveur, par exemple).",
+      "protect": "Outil d'entreprise. Chez toi, le pare-feu de la box et de Windows joue un rôle proche.",
+      "example": "Exemple : l'IDS repère qu'un ordinateur du réseau scanne tous les autres : il est peut-être infecté par un ver."
+    },
+    {
+      "key": "least-privilege",
+      "title": "le principe du moindre privilège",
+      "category": "defense",
+      "keywords": [
+        "moindre privilege",
+        "compte administrateur",
+        "droits administrateur",
+        "admin",
+        "compte standard",
+        " uac ",
+        "controle de compte"
+      ],
+      "what": "Le moindre privilège, c'est ne donner à chacun (personne ou programme) que les droits dont il a vraiment besoin.",
+      "how": "Si tu utilises un compte administrateur pour tout, un virus lancé par erreur a les pleins pouvoirs. Avec un compte standard, Windows demande l'autorisation (la fenêtre UAC) avant les changements importants : ça bloque beaucoup d'attaques.",
+      "protect": "Utilise un compte standard au quotidien, et lis la fenêtre « Voulez-vous autoriser cette application… » avant de cliquer sur Oui.",
+      "example": "Exemple : un faux installateur demande les droits administrateur pour « mettre à jour un pilote » : refuse si tu ne l'as pas lancé toi-même."
+    },
+    {
+      "key": "disk-encryption",
+      "title": "le chiffrement du disque (BitLocker)",
+      "category": "defense",
+      "keywords": [
+        "bitlocker",
+        "chiffrement du disque",
+        "disque chiffre",
+        "vol d'ordinateur portable"
+      ],
+      "what": "Le chiffrement du disque, c'est rendre tout le contenu de l'ordinateur illisible sans le mot de passe ou la clé.",
+      "how": "Si on vole ton ordinateur portable et qu'on retire le disque pour le lire ailleurs, on ne voit que du charabia. Sur Windows, c'est BitLocker ou « Chiffrement de l'appareil ».",
+      "protect": "Active le chiffrement sur les ordinateurs portables, et garde précieusement la clé de récupération (dans ton compte Microsoft ou imprimée).",
+      "example": "Exemple : un portable volé dans un train : grâce à BitLocker, le voleur ne peut pas lire les documents."
+    },
+    {
+      "key": "password-manager",
+      "title": "le gestionnaire de mots de passe",
+      "category": "defense",
+      "keywords": [
+        "gestionnaire de mots de passe",
+        "gestionnaire de mot de passe",
+        "bitwarden",
+        "keepass",
+        "coffre de mots de passe"
+      ],
+      "what": "Un gestionnaire de mots de passe, c'est un coffre-fort numérique qui retient tous tes mots de passe à ta place.",
+      "how": "Tu retiens un seul mot de passe principal très solide. Le gestionnaire crée et remplit pour toi des mots de passe longs et différents pour chaque site. Il reconnaît aussi les faux sites : il ne remplit pas le mot de passe sur « paypa1.com ».",
+      "protect": "Choisis un gestionnaire connu (Bitwarden, KeePass, celui de ton navigateur), protège-le avec une phrase de passe et la double authentification.",
+      "example": "Exemple : 80 comptes, 80 mots de passe différents de 20 caractères, et tu n'en retiens qu'un seul."
+    },
+    {
+      "key": "passkey",
+      "title": "les passkeys (clés d'accès)",
+      "category": "defense",
+      "keywords": [
+        "passkey",
+        "cle d'acces",
+        "sans mot de passe",
+        " fido ",
+        "cle de securite"
+      ],
+      "what": "Une passkey, c'est une nouvelle façon de se connecter sans mot de passe, avec ton téléphone, ton empreinte ou ton visage.",
+      "how": "Ton appareil garde une clé secrète qui ne quitte jamais le téléphone. Le site vérifie que tu la possèdes sans jamais la voir. Il n'y a donc rien à voler ni à taper sur un faux site : le phishing devient presque impossible.",
+      "protect": "Active les passkeys quand un site le propose (Google, Microsoft, Apple…).",
+      "example": "Exemple : tu te connectes à ton compte Google en posant juste ton doigt sur le capteur du téléphone."
+    },
+    {
+      "key": "biometrics",
+      "title": "la biométrie",
+      "category": "defense",
+      "keywords": [
+        "biometrie",
+        "empreinte digitale",
+        "reconnaissance faciale",
+        "face id",
+        "windows hello"
+      ],
+      "what": "La biométrie, c'est s'identifier avec une partie de son corps : empreinte digitale, visage, voix.",
+      "how": "Le capteur mesure des caractéristiques uniques et les compare à celles enregistrées. C'est pratique et difficile à voler à distance. Mais on ne peut pas changer son empreinte si elle est copiée : c'est pour ça qu'on la combine souvent avec un code.",
+      "protect": "Utilise-la pour déverrouiller ton téléphone, mais garde aussi un code solide. Ne laisse pas d'autres personnes enregistrer leur empreinte sur ton appareil.",
+      "example": "Exemple : Windows Hello déverrouille l'ordinateur par reconnaissance du visage."
+    },
+    {
+      "key": "captcha",
+      "title": "le CAPTCHA",
+      "category": "defense",
+      "keywords": [
+        "captcha",
+        "je ne suis pas un robot",
+        "recaptcha"
+      ],
+      "what": "Un CAPTCHA, c'est un petit test (« cliquez sur les feux rouges ») qui sert à vérifier que c'est un humain et pas un robot qui utilise le site.",
+      "how": "Il empêche les programmes automatiques de créer des milliers de faux comptes ou d'essayer des milliers de mots de passe. Attention : de faux CAPTCHA servent aussi d'arnaque (« appuyez sur Windows+R puis collez ce texte ») pour te faire lancer un virus toi-même.",
+      "protect": "Un vrai CAPTCHA ne te demande jamais d'ouvrir une fenêtre Windows, de coller une commande ou de télécharger un fichier.",
+      "example": "Exemple : une page affiche « Pour prouver que vous êtes humain, appuyez sur Windows+R et Ctrl+V » : c'est un piège qui installe un stealer."
+    },
+    {
+      "key": "ip-address",
+      "title": "une adresse IP",
+      "category": "reseau",
+      "keywords": [
+        "adresse ip",
+        "ip publique",
+        "ip privee",
+        " ipv4 ",
+        " ipv6 "
+      ],
+      "what": "Une adresse IP, c'est l'adresse postale d'un appareil sur un réseau : elle permet aux données de savoir où aller.",
+      "how": "Ta box a une adresse IP publique, visible sur Internet ; chaque appareil de la maison a une adresse privée (souvent 192.168.x.x). Une adresse IP indique en gros la région et le fournisseur d'accès, pas ta maison exacte.",
+      "protect": "Ne panique pas si quelqu'un connaît ton IP : ça ne suffit pas pour pirater un ordinateur à jour avec un pare-feu.",
+      "example": "Exemple : 192.168.1.10 est l'adresse privée de ton ordinateur dans ta maison."
+    },
+    {
+      "key": "ports",
+      "title": "les ports réseau",
+      "category": "reseau",
+      "keywords": [
+        " port ",
+        "ports ouverts",
+        "scan de ports",
+        " nmap "
+      ],
+      "what": "Un port, c'est une porte numérotée sur un ordinateur : chaque service réseau écoute derrière sa porte (le web sur la 443, le bureau à distance sur la 3389…).",
+      "how": "Un pirate « scanne » les ports pour trouver des portes ouvertes et des services mal protégés. Moins il y a de portes ouvertes, moins il y a d'entrées possibles.",
+      "protect": "Garde le pare-feu activé, ne rends pas accessibles depuis Internet des services comme le bureau à distance, et désactive ce que tu n'utilises pas.",
+      "example": "Exemple : un ordinateur avec le bureau à distance ouvert sur Internet reçoit des milliers d'essais de mots de passe par jour."
+    },
+    {
+      "key": "dns",
+      "title": "le DNS",
+      "category": "reseau",
+      "keywords": [
+        " dns ",
+        "nom de domaine",
+        "annuaire d'internet"
+      ],
+      "what": "Le DNS, c'est l'annuaire d'Internet : il traduit les noms faciles à retenir (youtube.com) en adresses IP que les ordinateurs comprennent.",
+      "how": "Quand tu tapes un nom de site, ton appareil demande au serveur DNS « quelle est l'adresse de ce site ? », puis s'y connecte. Si cet annuaire est faussé, tu peux être envoyé ailleurs (usurpation DNS).",
+      "protect": "Garde la box à jour avec un mot de passe administrateur changé. Certains DNS (comme ceux avec filtrage) bloquent aussi les sites malveillants connus.",
+      "example": "Exemple : « wikipedia.org » est traduit en une adresse comme 185.15.58.224."
+    },
+    {
+      "key": "router",
+      "title": "la sécurité de la box / du routeur",
+      "category": "reseau",
+      "keywords": [
+        " box ",
+        "routeur",
+        "router",
+        "box internet",
+        "mot de passe de la box"
+      ],
+      "what": "Ta box Internet, c'est la porte d'entrée de toute la maison sur Internet : si elle est piratée, tous les appareils sont exposés.",
+      "how": "Beaucoup de box gardent leur mot de passe d'administration par défaut (« admin »). Un pirate peut alors changer les réglages, rediriger le trafic ou espionner.",
+      "protect": "Change le mot de passe d'administration et celui du Wi-Fi, active le chiffrement WPA2 ou WPA3, désactive le WPS et fais les mises à jour de la box.",
+      "example": "Exemple : le botnet Mirai a recruté des centaines de milliers d'appareils qui avaient gardé leur mot de passe d'usine."
+    },
+    {
+      "key": "wpa",
+      "title": "le chiffrement Wi-Fi (WEP, WPA2, WPA3)",
+      "category": "reseau",
+      "keywords": [
+        " wpa ",
+        " wpa2 ",
+        " wpa3 ",
+        " wep ",
+        " wps ",
+        "cle wifi",
+        "mot de passe wifi"
+      ],
+      "what": "Le chiffrement Wi-Fi protège ce qui circule par les ondes entre tes appareils et la box. WPA3 est le plus récent, WPA2 reste correct, WEP est cassé.",
+      "how": "Sans chiffrement solide, n'importe qui à portée peut écouter le réseau ou s'y connecter. Le WPS (bouton de connexion rapide) a aussi des failles connues.",
+      "protect": "Choisis WPA2 ou WPA3, un mot de passe Wi-Fi long, et désactive le WPS.",
+      "example": "Exemple : un réseau en WEP se casse en quelques minutes avec des outils gratuits."
+    },
+    {
+      "key": "proxy",
+      "title": "un proxy",
+      "category": "reseau",
+      "keywords": [
+        "proxy",
+        "serveur mandataire"
+      ],
+      "what": "Un proxy, c'est un intermédiaire : tes demandes passent par lui avant d'aller sur Internet.",
+      "how": "Les entreprises et les écoles s'en servent pour filtrer les sites. Un proxy inconnu et gratuit, en revanche, voit tout ce qui passe et peut espionner ou modifier les pages.",
+      "protect": "N'utilise pas de proxy gratuit inconnu. Si tu as besoin de confidentialité, préfère un VPN reconnu.",
+      "example": "Exemple : le réseau de l'école passe par un proxy qui bloque les sites de jeux."
+    },
+    {
+      "key": "tor-darkweb",
+      "title": "Tor et le dark web",
+      "category": "reseau",
+      "keywords": [
+        " tor ",
+        "dark web",
+        "darknet",
+        "deep web",
+        "onion"
+      ],
+      "what": "Le dark web, c'est une partie d'Internet accessible seulement avec des outils spéciaux comme le navigateur Tor, qui rend la navigation plus anonyme.",
+      "how": "Tor fait passer ta connexion par plusieurs relais chiffrés, comme une lettre mise dans plusieurs enveloppes successives. Il sert à des journalistes et à des personnes surveillées, mais aussi à des marchés illégaux où se vendent des données volées.",
+      "protect": "Il n'y a aucune raison d'y aller pour un usage normal. Si une entreprise dit que tes données y ont été trouvées, change tes mots de passe.",
+      "example": "Exemple : des listes de mots de passe volés sont vendues sur des forums du dark web."
+    },
+    {
+      "key": "iot",
+      "title": "les objets connectés",
+      "category": "reseau",
+      "keywords": [
+        "objet connecte",
+        "objets connectes",
+        " iot ",
+        "camera connectee",
+        "maison connectee",
+        "montre connectee"
+      ],
+      "what": "Les objets connectés (caméras, ampoules, montres, aspirateurs) sont de petits ordinateurs, souvent moins bien protégés que les vrais.",
+      "how": "Beaucoup ont des mots de passe par défaut, ne reçoivent jamais de mises à jour, et restent allumés en permanence : une cible idéale pour les botnets ou l'espionnage (caméras).",
+      "protect": "Change le mot de passe dès l'installation, fais les mises à jour, et place-les si possible sur un réseau Wi-Fi « invités » séparé.",
+      "example": "Exemple : des caméras de surveillance mal protégées ont été visibles par n'importe qui sur Internet."
+    },
+    {
+      "key": "bluetooth",
+      "title": "la sécurité Bluetooth",
+      "category": "reseau",
+      "keywords": [
+        "bluetooth",
+        "airdrop",
+        "partage de proximite"
+      ],
+      "what": "Le Bluetooth permet de connecter des appareils proches. Laissé ouvert, il peut servir à envoyer des fichiers non désirés ou à exploiter des failles.",
+      "how": "Un appareil « visible par tous » peut recevoir des demandes de connexion d'inconnus. Des failles Bluetooth ont déjà permis de prendre le contrôle de téléphones non mis à jour.",
+      "protect": "Désactive le Bluetooth quand tu ne t'en sers pas, refuse les demandes d'appairage inconnues et fais les mises à jour.",
+      "example": "Exemple : dans un train, tu reçois une demande AirDrop ou Bluetooth d'un inconnu avec une image : refuse."
+    },
+    {
+      "key": "cookies",
+      "title": "les cookies",
+      "category": "vie-privee",
+      "keywords": [
+        "cookie",
+        "cookies",
+        "traceur",
+        "pistage",
+        "suivi publicitaire"
+      ],
+      "what": "Un cookie, c'est un petit fichier qu'un site enregistre dans ton navigateur pour se souvenir de toi : ta connexion, ton panier, tes préférences… et parfois pour te suivre de site en site.",
+      "how": "Les cookies « techniques » sont utiles (rester connecté). Les cookies « publicitaires » servent à construire ton profil : les sites que tu visites, ce qui t'intéresse, pour afficher des publicités ciblées.",
+      "protect": "Refuse les cookies non nécessaires dans les bandeaux, efface-les régulièrement, et utilise la navigation privée pour les recherches que tu ne veux pas voir suivre.",
+      "example": "Exemple : tu regardes des baskets sur un site, puis tu vois des pubs de ces baskets partout pendant une semaine."
+    },
+    {
+      "key": "privacy",
+      "title": "la vie privée en ligne",
+      "category": "vie-privee",
+      "keywords": [
+        "vie privee",
+        "donnees personnelles",
+        "confidentialite",
+        "informations personnelles",
+        "ce que je publie"
+      ],
+      "what": "La vie privée en ligne, c'est garder le contrôle sur les informations qui te concernent : où tu habites, ton école, tes photos, tes habitudes.",
+      "how": "Chaque publication, application et compte collecte des données. Mises ensemble, elles permettent de savoir beaucoup de choses sur toi : où tu es, à quelle heure tu pars de chez toi, qui sont tes amis. Ce qui est publié est très difficile à effacer.",
+      "protect": "Mets tes comptes en privé, ne publie ni adresse, ni école, ni billets d'avion, coupe la localisation des photos, et réfléchis avant de poster : « est-ce que ça me dérangerait que tout le monde le voie dans 5 ans ? ».",
+      "example": "Exemple : une photo du nouveau vélo devant la maison, avec le nom de la rue visible et la localisation activée."
+    },
+    {
+      "key": "social-media",
+      "title": "la sécurité sur les réseaux sociaux",
+      "category": "vie-privee",
+      "keywords": [
+        "reseaux sociaux",
+        "reseau social",
+        "instagram",
+        "tiktok",
+        "snapchat",
+        "facebook",
+        "whatsapp",
+        "compte pirate",
+        "compte instagram",
+        "compte facebook",
+        "compte tiktok",
+        "compte snapchat",
+        "compte whatsapp"
+      ],
+      "what": "Sur les réseaux sociaux, les principaux risques sont le piratage de compte, les arnaques, les faux profils et le partage d'informations trop personnelles.",
+      "how": "Les pirates volent des comptes (phishing, mots de passe réutilisés) pour arnaquer les contacts de la victime, qui lui font confiance. Les faux profils servent aux arnaques et à la manipulation.",
+      "protect": "Active la double authentification, un mot de passe unique, un compte privé, n'accepte pas d'inconnus, et méfie-toi des messages d'amis qui demandent de l'argent ou un code.",
+      "example": "Exemple : un ami t'écrit « Tu peux me renvoyer le code que tu vas recevoir par SMS ? » : son compte est piraté et le code sert à voler le tien."
+    },
+    {
+      "key": "parental-control",
+      "title": "le contrôle parental",
+      "category": "vie-privee",
+      "keywords": [
+        "controle parental",
+        "enfant",
+        "enfants",
+        "temps d'ecran"
+      ],
+      "what": "Le contrôle parental, ce sont des réglages qui aident les parents à protéger les enfants en ligne : filtrer certains sites, limiter le temps d'écran, valider les achats.",
+      "how": "Windows, Android, iPhone et les consoles proposent ces outils (Microsoft Family, Google Family Link, Temps d'écran). Ils ne remplacent pas le dialogue : le plus important est que l'enfant ose parler quand quelque chose le dérange.",
+      "protect": "Activer les outils adaptés à l'âge, et surtout expliquer les dangers et rester disponible pour en parler.",
+      "example": "Exemple : une demande d'achat dans un jeu doit être validée par un parent avant d'être payée."
+    },
+    {
+      "key": "gdpr",
+      "title": "le RGPD",
+      "category": "vie-privee",
+      "keywords": [
+        " rgpd ",
+        " gdpr ",
+        "protection des donnees",
+        " cnil ",
+        "droit a l'oubli"
+      ],
+      "what": "Le RGPD, c'est la loi européenne qui protège tes données personnelles : les entreprises doivent te dire ce qu'elles collectent, pourquoi, et te laisser les supprimer.",
+      "how": "Tu as le droit d'accéder à tes données, de les corriger, de demander leur suppression, et de refuser certains usages. En cas de fuite, l'entreprise doit prévenir l'autorité (la CNIL en France) et parfois les personnes concernées.",
+      "protect": "Tu peux écrire à une entreprise pour demander tes données ou leur suppression, et te plaindre auprès de l'autorité de protection des données de ton pays.",
+      "example": "Exemple : tu demandes à un site de supprimer ton ancien compte et toutes les données associées."
+    },
+    {
+      "key": "data-breach",
+      "title": "la fuite de données",
+      "category": "vie-privee",
+      "keywords": [
+        "fuite de donnees",
+        "data breach",
+        "base de donnees volee",
+        "haveibeenpwned",
+        "mes donnees ont fuite"
+      ],
+      "what": "Une fuite de données, c'est quand des informations d'un site (e-mails, mots de passe, adresses) sont volées et se retrouvent entre les mains de pirates.",
+      "how": "Les pirates entrent dans les serveurs d'une entreprise et copient sa base de clients, puis la revendent ou la publient. Les mots de passe volés sont ensuite essayés partout.",
+      "protect": "Vérifie ton e-mail sur haveibeenpwned.com, change le mot de passe concerné et partout où tu l'utilisais, et active la double authentification. Méfie-toi des messages qui citent tes vraies informations.",
+      "example": "Exemple : après une fuite chez un opérateur, les clients reçoivent de faux appels avec leur vrai nom et adresse."
+    },
+    {
+      "key": "encryption",
+      "title": "le chiffrement",
+      "category": "concept",
+      "keywords": [
+        "chiffrement",
+        "chiffrer",
+        "crypter",
+        "cryptographie",
+        "symetrique",
+        "asymetrique",
+        "cle publique",
+        "cle privee"
+      ],
+      "what": "Le chiffrement, c'est transformer un message en charabia que seule la personne qui a la bonne clé peut relire.",
+      "how": "En chiffrement « symétrique », la même clé sert à fermer et ouvrir (comme un cadenas à code partagé). En « asymétrique », il y a une clé publique pour fermer, que tout le monde peut avoir, et une clé privée pour ouvrir, que toi seul gardes (comme une boîte aux lettres : tout le monde peut y déposer, seul toi as la clé). HTTPS, WhatsApp et BitLocker utilisent le chiffrement.",
+      "protect": "Utilise des applications et sites qui chiffrent (HTTPS, messageries chiffrées de bout en bout) et protège bien tes clés et mots de passe.",
+      "example": "Exemple : notre antivirus chiffre les fichiers mis en quarantaine (AES-GCM) pour qu'ils ne puissent plus s'exécuter."
+    },
+    {
+      "key": "hashing",
+      "title": "le hachage (empreinte)",
+      "category": "concept",
+      "keywords": [
+        "hachage",
+        " hash ",
+        "fonction de hachage",
+        "sha256",
+        " md5 ",
+        "empreinte numerique"
+      ],
+      "what": "Le hachage, c'est calculer une empreinte unique d'un fichier ou d'un texte : une suite de caractères de taille fixe.",
+      "how": "La moindre modification du fichier change complètement l'empreinte. On ne peut pas retrouver le fichier à partir de l'empreinte : c'est à sens unique. Les antivirus s'en servent comme signatures, et les sites stockent les empreintes des mots de passe plutôt que les mots de passe eux-mêmes.",
+      "protect": "Pour vérifier qu'un fichier téléchargé n'a pas été modifié, compare son empreinte SHA-256 à celle publiée par le site officiel (Get-FileHash dans PowerShell).",
+      "example": "Exemple : notre application vérifie l'empreinte SHA-256 du modèle d'IA avant de le charger, pour être sûre qu'il n'a pas été trafiqué."
+    },
+    {
+      "key": "2fa",
+      "title": "la double authentification",
+      "category": "defense",
+      "keywords": [
+        "double authentification",
+        " 2fa ",
+        " mfa ",
+        "authentification a deux facteurs",
+        "code par sms",
+        "application d'authentification"
+      ],
+      "what": "La double authentification, c'est ajouter une deuxième preuve en plus du mot de passe : un code sur ton téléphone, une application ou une clé physique.",
+      "how": "Même si un pirate vole ton mot de passe, il lui manque la deuxième preuve, qui est dans ta poche. C'est comme une porte avec deux serrures et deux clés différentes.",
+      "protect": "Active-la sur tes comptes importants (e-mail en premier, réseaux sociaux, banque). Préfère une application d'authentification aux SMS, et ne donne jamais ce code à quelqu'un qui te le demande.",
+      "example": "Exemple : un pirate a ton mot de passe Instagram mais ne peut pas entrer, car il n'a pas le code de ton téléphone."
+    },
+    {
+      "key": "vulnerability-cve",
+      "title": "une vulnérabilité (CVE)",
+      "category": "concept",
+      "keywords": [
+        " cve ",
+        " cvss ",
+        "bug de securite"
+      ],
+      "what": "Une vulnérabilité, c'est une erreur de sécurité dans un logiciel. Quand elle est connue publiquement, elle reçoit un numéro CVE et une note de gravité (CVSS, sur 10).",
+      "how": "Des chercheurs ou des pirates découvrent la faille. Le fabricant publie un correctif, et la faille reçoit un identifiant comme CVE-2017-0144. À partir de là, c'est la course : les pirates attaquent ceux qui n'ont pas fait la mise à jour.",
+      "protect": "Fais les mises à jour rapidement, surtout celles marquées « critiques ».",
+      "example": "Exemple : CVE-2017-0144 (« EternalBlue ») est la faille de Windows utilisée par WannaCry."
+    },
+    {
+      "key": "patch-tuesday",
+      "title": "le Patch Tuesday",
+      "category": "concept",
+      "keywords": [
+        "patch tuesday",
+        "mardi des correctifs"
+      ],
+      "what": "Le Patch Tuesday, c'est le jour (le deuxième mardi de chaque mois) où Microsoft publie ses correctifs de sécurité pour Windows et ses logiciels.",
+      "how": "Toutes les corrections du mois arrivent en même temps, ce qui permet aux entreprises de s'organiser. Les pirates étudient aussi ces correctifs pour attaquer ceux qui tardent à les installer.",
+      "protect": "Laisse Windows installer les mises à jour automatiquement et redémarre quand il le demande.",
+      "example": "Exemple : le correctif de la faille utilisée par WannaCry était sorti lors d'un Patch Tuesday deux mois avant l'attaque."
+    },
+    {
+      "key": "incident-response",
+      "title": "la réponse à incident",
+      "category": "defense",
+      "keywords": [
+        "reponse a incident",
+        "que faire apres une attaque",
+        "incident de securite",
+        "j'ai ete pirate",
+        "on m'a pirate"
+      ],
+      "what": "La réponse à incident, c'est la marche à suivre quand une attaque est découverte : contenir, nettoyer, réparer et tirer des leçons.",
+      "how": "Les étapes classiques : 1) isoler (débrancher Internet), 2) identifier ce qui s'est passé, 3) supprimer la menace, 4) restaurer depuis des sauvegardes, 5) changer les mots de passe, 6) noter ce qu'on a appris pour éviter que ça recommence.",
+      "protect": "Si tu penses avoir été piraté : débranche Internet, lance une analyse complète, change tes mots de passe depuis un autre appareil sain, active la double authentification, et demande de l'aide si c'est sérieux.",
+      "example": "Exemple : dans notre application, la page Incidents permet de suivre un incident d'« Ouvert » à « Clos » et d'exporter un rapport."
+    },
+    {
+      "key": "forensics",
+      "title": "l'investigation numérique (forensics)",
+      "category": "defense",
+      "keywords": [
+        "forensic",
+        "forensics",
+        "investigation numerique",
+        "analyse post mortem",
+        "preuves numeriques"
+      ],
+      "what": "L'investigation numérique, c'est le travail de « police scientifique » de l'informatique : retrouver ce qui s'est passé après une attaque.",
+      "how": "Les enquêteurs copient les disques sans les modifier, lisent les journaux d'événements, retrouvent les fichiers supprimés et reconstituent la chronologie de l'attaque, comme des détectives sur une scène de crime.",
+      "protect": "En cas d'attaque grave, ne pas tout effacer tout de suite : les traces servent à comprendre et à porter plainte.",
+      "example": "Exemple : la chronologie d'un incident dans notre miniSOC est une petite investigation : on voit quel moteur a détecté quoi, et à quelle heure."
+    },
+    {
+      "key": "backup-321",
+      "title": "la règle de sauvegarde 3-2-1",
+      "category": "defense",
+      "keywords": [
+        "3-2-1",
+        "regle 3 2 1",
+        "trois copies"
+      ],
+      "what": "La règle 3-2-1, c'est la recette d'une bonne sauvegarde : 3 copies de tes données, sur 2 supports différents, dont 1 hors de chez toi (ou hors ligne).",
+      "how": "Si l'ordinateur tombe en panne, tu as le disque externe. Si un rançongiciel chiffre tout ce qui est branché, la copie débranchée est sauve. Si la maison brûle, la copie en ligne existe encore.",
+      "protect": "Exemple simple : l'ordinateur + un disque externe débranché + un stockage en ligne fiable.",
+      "example": "Exemple : un rançongiciel chiffre l'ordinateur et le disque branché, mais la copie dans le cloud permet de tout récupérer."
+    },
+    {
+      "key": "secure-delete",
+      "title": "la suppression sécurisée",
+      "category": "defense",
+      "keywords": [
+        "suppression securisee",
+        "effacer definitivement",
+        "corbeille",
+        "vendre mon ordinateur",
+        "formatage"
+      ],
+      "what": "Quand tu supprimes un fichier normalement, il n'est pas vraiment effacé : l'espace est juste marqué comme libre, et le fichier peut souvent être récupéré.",
+      "how": "Des logiciels de récupération retrouvent facilement des fichiers « supprimés » ou d'un disque simplement formaté. Avant de vendre ou donner un appareil, il faut effacer correctement.",
+      "protect": "Avant de vendre un ordinateur : réinitialise Windows avec l'option « nettoyer le lecteur », ou mieux, utilise le chiffrement BitLocker puis réinitialise. Pour un téléphone : chiffrement + réinitialisation d'usine.",
+      "example": "Exemple : des chercheurs ont retrouvé des photos et documents personnels sur des disques durs d'occasion achetés en ligne."
+    },
+    {
+      "key": "open-source",
+      "title": "logiciel libre et sécurité",
+      "category": "concept",
+      "keywords": [
+        "open source",
+        "logiciel libre",
+        "code source"
+      ],
+      "what": "Un logiciel libre (open source), c'est un logiciel dont le code est public : tout le monde peut le lire, le vérifier et l'améliorer.",
+      "how": "Comme le code est visible, beaucoup de personnes peuvent repérer les failles et les corriger. Mais « public » ne veut pas dire « vérifié » : il faut quand même télécharger depuis le site officiel.",
+      "protect": "Préfère des logiciels libres connus et actifs (VLC, Firefox, LibreOffice) et télécharge-les depuis leur site officiel.",
+      "example": "Exemple : notre antivirus utilise des bibliothèques open source comme ML.NET et SQLite."
+    },
+    {
+      "key": "ethical-hacker",
+      "title": "le hacker éthique",
+      "category": "metier",
+      "keywords": [
+        "hacker ethique",
+        "white hat",
+        "black hat",
+        "grey hat",
+        "hacker",
+        "pirate informatique"
+      ],
+      "what": "Un hacker n'est pas forcément un criminel : un hacker éthique (« chapeau blanc ») cherche les failles avec autorisation, pour les faire corriger. Le « chapeau noir » attaque illégalement pour nuire ou voler.",
+      "how": "Le hacker éthique fait des tests d'intrusion pour des entreprises, participe à des programmes de « bug bounty » (récompenses pour les failles signalées) et à des compétitions (CTF).",
+      "protect": "Pour apprendre légalement : plateformes d'entraînement (Root-Me, TryHackMe, Hack The Box), compétitions CTF, et jamais d'attaque sur un système sans autorisation écrite, c'est puni par la loi.",
+      "example": "Exemple : un étudiant découvre une faille sur un site, la signale à l'entreprise et reçoit une récompense."
+    },
+    {
+      "key": "pentest",
+      "title": "le test d'intrusion (pentest)",
+      "category": "metier",
+      "keywords": [
+        "pentest",
+        "test d'intrusion",
+        "audit de securite",
+        "red team"
+      ],
+      "what": "Un test d'intrusion, c'est une attaque autorisée et encadrée contre une entreprise, pour trouver ses failles avant les vrais pirates.",
+      "how": "Avec un contrat qui fixe ce qui est autorisé, les « pentesters » utilisent les mêmes techniques que les pirates (phishing, failles, mots de passe faibles), puis écrivent un rapport avec les failles trouvées et les corrections à faire.",
+      "protect": "C'est un métier de la cybersécurité. Sans autorisation écrite, la même chose est un délit.",
+      "example": "Exemple : un pentester réussit à entrer dans le réseau d'une banque grâce à un mot de passe par défaut, et l'entreprise le corrige."
+    },
+    {
+      "key": "bug-bounty",
+      "title": "le bug bounty",
+      "category": "metier",
+      "keywords": [
+        "bug bounty",
+        "prime aux bogues",
+        "recompense faille"
+      ],
+      "what": "Un bug bounty, c'est un programme où une entreprise paie des chercheurs qui lui signalent des failles de sécurité.",
+      "how": "L'entreprise publie des règles (quels sites tester, quelles attaques interdites). Les chercheurs trouvent des failles, les signalent en privé, et reçoivent une récompense selon la gravité.",
+      "protect": "C'est une façon légale de s'entraîner et de gagner de l'argent, à condition de bien respecter les règles du programme.",
+      "example": "Exemple : de grandes entreprises ont déjà payé plus de 100 000 € pour une seule faille critique."
+    },
+    {
+      "key": "ctf",
+      "title": "les compétitions CTF",
+      "category": "metier",
+      "keywords": [
+        " ctf ",
+        "capture the flag"
+      ],
+      "what": "Un CTF (« Capture The Flag »), c'est une compétition de cybersécurité où l'on résout des défis pour trouver des « drapeaux » cachés.",
+      "how": "Les défis portent sur la cryptographie, le web, l'analyse de fichiers, le reverse engineering… Chaque drapeau trouvé rapporte des points. C'est le meilleur terrain de jeu légal pour apprendre.",
+      "protect": "Pour commencer : picoCTF, Root-Me, TryHackMe, ou les CTF organisés par les écoles.",
+      "example": "Exemple : un défi donne une image ; le drapeau est caché dans ses données."
+    },
+    {
+      "key": "cyber-careers",
+      "title": "les métiers de la cybersécurité",
+      "category": "metier",
+      "keywords": [
+        "metier",
+        "metiers",
+        "travailler dans la cybersecurite",
+        "carriere",
+        "devenir analyste",
+        "analyste soc"
+      ],
+      "what": "La cybersécurité offre beaucoup de métiers : analyste SOC, pentester, ingénieur sécurité, analyste de malwares, expert en investigation, consultant, responsable sécurité (RSSI)…",
+      "how": "L'analyste SOC surveille les alertes, le pentester attaque avec autorisation, l'analyste de malwares dissèque les virus (comme ceux que repère notre antivirus), le RSSI organise la sécurité d'une entreprise.",
+      "protect": "Pour s'y préparer : réseaux, systèmes Windows et Linux, programmation, CTF, et certifications (par exemple CompTIA Security+).",
+      "example": "Exemple : un analyste SOC passe ses journées dans un outil comme notre page Incidents, à décider quelles alertes sont de vraies attaques."
+    },
+    {
+      "key": "wannacry",
+      "title": "WannaCry",
+      "category": "histoire",
+      "keywords": [
+        "wannacry",
+        "wanna cry"
+      ],
+      "what": "WannaCry est un rançongiciel qui a frappé le monde entier en mai 2017 : plus de 200 000 ordinateurs dans 150 pays, dont des hôpitaux britanniques.",
+      "how": "C'était à la fois un rançongiciel et un ver : il chiffrait les fichiers puis se copiait tout seul sur les autres ordinateurs du réseau grâce à une faille de Windows (EternalBlue).",
+      "protect": "Le correctif existait depuis deux mois : les ordinateurs à jour n'ont pas été touchés. Leçon : faire les mises à jour et avoir des sauvegardes.",
+      "example": "Exemple : des hôpitaux ont dû annuler des opérations car leurs ordinateurs étaient bloqués."
+    },
+    {
+      "key": "iloveyou",
+      "title": "ILOVEYOU",
+      "category": "histoire",
+      "keywords": [
+        "iloveyou",
+        "i love you",
+        "love bug"
+      ],
+      "what": "ILOVEYOU est un célèbre virus de mai 2000, envoyé par e-mail avec le sujet « I LOVE YOU ».",
+      "how": "La pièce jointe « LOVE-LETTER-FOR-YOU.TXT.vbs » semblait être un texte, mais c'était un script (double extension). Une fois ouvert, il écrasait des fichiers et s'envoyait à tous les contacts de la victime. Des dizaines de millions d'ordinateurs ont été touchés en quelques jours.",
+      "protect": "Leçon : afficher les extensions des fichiers et se méfier des pièces jointes, même venant d'amis.",
+      "example": "Exemple : des parlements et grandes entreprises ont dû couper leurs messageries."
+    },
+    {
+      "key": "stuxnet",
+      "title": "Stuxnet",
+      "category": "histoire",
+      "keywords": [
+        "stuxnet"
+      ],
+      "what": "Stuxnet est un virus découvert en 2010, conçu pour saboter des machines industrielles (des centrifugeuses nucléaires en Iran). C'est considéré comme la première cyberarme.",
+      "how": "Il se propageait par clés USB, utilisait plusieurs failles inconnues (zero-day) et modifiait secrètement la vitesse des machines tout en affichant aux opérateurs que tout allait bien.",
+      "protect": "Il montre qu'un virus peut avoir des effets physiques, et que même des ordinateurs non connectés à Internet peuvent être infectés par une clé USB.",
+      "example": "Exemple : les machines s'abîmaient sans que les ingénieurs comprennent pourquoi."
+    },
+    {
+      "key": "morris",
+      "title": "le ver Morris",
+      "category": "histoire",
+      "keywords": [
+        "morris",
+        "ver morris"
+      ],
+      "what": "Le ver Morris (1988) est l'un des premiers vers d'Internet. Il a ralenti ou bloqué environ 10 % des ordinateurs connectés à l'époque.",
+      "how": "Il exploitait des failles et des mots de passe faibles pour passer d'ordinateur en ordinateur. Une erreur dans son programme le faisait se recopier beaucoup trop, ce qui saturait les machines.",
+      "protect": "Il a conduit à la création des premières équipes de réponse aux incidents (CERT).",
+      "example": "Exemple : son auteur a été le premier condamné aux États-Unis pour une loi sur la fraude informatique."
+    },
+    {
+      "key": "emotet",
+      "title": "Emotet",
+      "category": "histoire",
+      "keywords": [
+        "emotet"
+      ],
+      "what": "Emotet était l'un des malwares les plus dangereux du monde (2014-2021) : un cheval de Troie qui servait de porte d'entrée à d'autres virus, dont des rançongiciels.",
+      "how": "Il arrivait par e-mails piégés avec des documents Word demandant d'activer les macros, puis volait les e-mails de la victime pour envoyer des réponses piégées à ses contacts, ce qui paraissait très crédible.",
+      "protect": "Leçon : ne jamais activer les macros d'un document reçu par e-mail. Emotet a été démantelé par une opération policière internationale en 2021.",
+      "example": "Exemple : tu reçois une réponse à une vraie conversation avec un collègue, mais avec une pièce jointe piégée."
+    },
+    {
+      "key": "pegasus",
+      "title": "Pegasus",
+      "category": "histoire",
+      "keywords": [
+        "pegasus",
+        " nso "
+      ],
+      "what": "Pegasus est un logiciel espion très sophistiqué, vendu à des gouvernements, capable d'espionner complètement un téléphone (messages, micro, caméra, localisation).",
+      "how": "Certaines versions s'installaient sans aucun clic, via un simple message reçu, grâce à des failles inconnues (« zero-click »). Il a été retrouvé sur les téléphones de journalistes et de militants.",
+      "protect": "Les mises à jour du téléphone ferment ces failles. Les personnes très exposées peuvent activer des modes spéciaux (comme le « mode Isolement » de l'iPhone).",
+      "example": "Exemple : une enquête de journalistes en 2021 a révélé des milliers de cibles potentielles dans le monde."
+    },
+    {
+      "key": "mirai",
+      "title": "Mirai",
+      "category": "histoire",
+      "keywords": [
+        "mirai"
+      ],
+      "what": "Mirai est un botnet apparu en 2016, composé surtout de caméras et de box Internet piratées.",
+      "how": "Il essayait une liste de mots de passe d'usine (admin/admin…) sur les objets connectés. Avec des centaines de milliers d'appareils, il a lancé des attaques DDoS géantes qui ont rendu inaccessibles des sites comme Twitter ou Netflix pendant des heures.",
+      "protect": "Leçon : changer le mot de passe par défaut de tous les objets connectés.",
+      "example": "Exemple : une simple caméra de surveillance mal configurée participait sans le savoir à une attaque mondiale."
+    },
+    {
+      "key": "notpetya",
+      "title": "NotPetya",
+      "category": "histoire",
+      "keywords": [
+        "notpetya",
+        "petya"
+      ],
+      "what": "NotPetya (2017) ressemblait à un rançongiciel, mais il était surtout conçu pour détruire : même en payant, les fichiers n'étaient pas récupérables.",
+      "how": "Il s'est propagé via une mise à jour piégée d'un logiciel de comptabilité ukrainien (attaque de la chaîne d'approvisionnement), puis comme un ver dans les réseaux d'entreprise.",
+      "protect": "Il a causé environ 10 milliards de dollars de dégâts (transport maritime, laboratoires, industrie). Leçon : sauvegardes hors ligne et segmentation des réseaux.",
+      "example": "Exemple : un géant du transport maritime a dû réinstaller des dizaines de milliers d'ordinateurs."
+    },
+    {
+      "key": "zeus",
+      "title": "Zeus",
+      "category": "histoire",
+      "keywords": [
+        " zeus ",
+        " zbot ",
+        "cheval de troie bancaire",
+        "banking trojan"
+      ],
+      "what": "Zeus est un célèbre cheval de Troie bancaire (2007) qui volait les identifiants de banque en ligne.",
+      "how": "Il modifiait en direct les pages de la banque dans le navigateur de la victime, par exemple pour ajouter un champ « code secret », et envoyait tout au pirate. Son code a été repris par beaucoup d'autres malwares.",
+      "protect": "Leçon : antivirus, mises à jour et double authentification sur la banque en ligne.",
+      "example": "Exemple : des millions d'euros ont été volés sur des comptes bancaires de particuliers et de petites entreprises."
+    },
+    {
+      "key": "agenttesla",
+      "title": "AgentTesla",
+      "category": "histoire",
+      "keywords": [
+        "agenttesla",
+        "agent tesla"
+      ],
+      "what": "AgentTesla est un logiciel espion très répandu, vendu « en abonnement » à des pirates, qui vole mots de passe et frappes au clavier.",
+      "how": "Il arrive par e-mail (fausses factures, bons de commande), puis récupère les mots de passe enregistrés dans les navigateurs, les logiciels de messagerie et le Wi-Fi, et les envoie au pirate par e-mail ou par Telegram.",
+      "protect": "Ne pas ouvrir les pièces jointes inattendues, antivirus à jour, gestionnaire de mots de passe plutôt que les mots de passe enregistrés dans le navigateur.",
+      "example": "Exemple : des échantillons d'AgentTesla font partie des malwares que notre IA a vus pendant son entraînement."
+    },
+    {
+      "key": "formbook",
+      "title": "Formbook",
+      "category": "histoire",
+      "keywords": [
+        "formbook",
+        "xloader"
+      ],
+      "what": "Formbook est un voleur de données vendu à bas prix aux pirates, qui capture ce que tu tapes dans les formulaires (identifiants, mots de passe).",
+      "how": "Il s'injecte dans le navigateur et d'autres programmes pour lire les formulaires avant qu'ils soient envoyés, fait des captures d'écran et peut télécharger d'autres virus.",
+      "protect": "Prudence avec les pièces jointes et antivirus actif : l'heuristique repère ses techniques d'injection.",
+      "example": "Exemple : Formbook est souvent caché dans des archives ZIP envoyées comme « devis » ou « commande »."
+    },
+    {
+      "key": "redline-lumma",
+      "title": "RedLine et Lumma",
+      "category": "histoire",
+      "keywords": [
+        "redline",
+        "lumma",
+        "lummastealer",
+        "raccoon"
+      ],
+      "what": "RedLine et LummaStealer sont des voleurs de données (stealers) parmi les plus répandus ces dernières années.",
+      "how": "Ils sont cachés dans des cracks, de faux logiciels, de fausses vidéos YouTube « tutoriel de triche », ou de faux CAPTCHA. En quelques secondes, ils volent mots de passe, cookies de session et portefeuilles de cryptomonnaies.",
+      "protect": "Pas de logiciels piratés ni de « triches », ne jamais coller une commande demandée par une page web, et double authentification partout.",
+      "example": "Exemple : une vidéo « Fortnite triche gratuite » renvoie vers un fichier qui contient Lumma."
+    },
+    {
+      "key": "computer",
+      "title": "un ordinateur",
+      "category": "bases",
+      "keywords": [
+        "ordinateur",
+        " pc ",
+        "c'est quoi un pc",
+        "computer"
+      ],
+      "what": "Un ordinateur, c'est une machine qui suit des instructions très vite : calculer, ranger des informations, afficher des images, communiquer.",
+      "how": "Il a un « cerveau » (le processeur) qui fait les calculs, une mémoire de travail (la RAM) pour ce qu'il utilise en ce moment, un disque pour ranger durablement les fichiers, et un système d'exploitation (comme Windows) qui organise tout. Les programmes lui disent quoi faire, étape par étape.",
+      "protect": "Pour le garder en bonne santé : mises à jour, antivirus, sauvegardes, et ne pas installer n'importe quoi.",
+      "example": "Exemple : quand tu ouvres un jeu, le disque charge le jeu dans la RAM, et le processeur calcule chaque image des milliers de fois par seconde."
+    },
+    {
+      "key": "internet",
+      "title": "Internet",
+      "category": "bases",
+      "keywords": [
+        "internet",
+        "c'est quoi internet",
+        "le web",
+        "world wide web"
+      ],
+      "what": "Internet, c'est un immense réseau qui relie des milliards d'ordinateurs, de téléphones et de serveurs dans le monde entier.",
+      "how": "Les informations sont découpées en petits paquets qui voyagent par des câbles (même sous les océans), des antennes et du Wi-Fi, de relais en relais, puis sont réassemblées à l'arrivée. Le web (les sites) n'est qu'une partie d'Internet, comme l'e-mail ou les jeux en ligne.",
+      "protect": "Sur Internet, tout le monde n'est pas honnête : vérifie les sites, protège tes mots de passe et réfléchis avant de partager.",
+      "example": "Exemple : une vidéo YouTube part d'un serveur aux États-Unis, traverse un câble sous l'Atlantique et arrive sur ton téléphone en une fraction de seconde."
+    },
+    {
+      "key": "software",
+      "title": "un logiciel / une application",
+      "category": "bases",
+      "keywords": [
+        "logiciel",
+        "application",
+        "programme",
+        "appli ",
+        " app "
+      ],
+      "what": "Un logiciel (ou programme, ou application), c'est une liste d'instructions qui dit à l'ordinateur ce qu'il doit faire : un navigateur, un jeu, un traitement de texte…",
+      "how": "Des développeurs écrivent ces instructions dans un langage de programmation (comme le C# de notre antivirus), puis elles sont transformées en un fichier que l'ordinateur sait exécuter (souvent un .exe sur Windows).",
+      "protect": "Installe les logiciels depuis les sites ou magasins officiels, et désinstalle ceux que tu n'utilises plus.",
+      "example": "Exemple : notre antivirus AIShield est un logiciel écrit en C# par une équipe de 5 étudiants."
+    },
+    {
+      "key": "file-folder",
+      "title": "un fichier et un dossier",
+      "category": "bases",
+      "keywords": [
+        "fichier",
+        "dossier",
+        "extension de fichier",
+        "c'est quoi un fichier"
+      ],
+      "what": "Un fichier, c'est un « document » numérique : une photo, une musique, un texte, un programme. Un dossier, c'est une boîte qui range plusieurs fichiers.",
+      "how": "Chaque fichier a un nom et une extension qui indique son type : .jpg (image), .mp3 (musique), .docx (texte Word), .exe (programme). Les dossiers peuvent contenir d'autres dossiers, comme des tiroirs dans une armoire.",
+      "protect": "Attention aux extensions : un programme (.exe, .scr, .bat) peut se déguiser en document. Affiche les extensions dans l'Explorateur de fichiers.",
+      "example": "Exemple : « vacances.jpg » est une photo ; « vacances.jpg.exe » est un programme déguisé."
+    },
+    {
+      "key": "os",
+      "title": "un système d'exploitation",
+      "category": "bases",
+      "keywords": [
+        "systeme d'exploitation",
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        " ios ",
+        " os "
+      ],
+      "what": "Le système d'exploitation, c'est le chef d'orchestre de l'ordinateur ou du téléphone : Windows, macOS, Linux, Android, iOS.",
+      "how": "Il gère le matériel (écran, clavier, disque, réseau), lance les programmes, partage la mémoire entre eux, et protège les fichiers des utilisateurs. Les applications lui demandent la permission pour presque tout.",
+      "protect": "Garde-le à jour : la plupart des mises à jour corrigent des failles de sécurité.",
+      "example": "Exemple : notre antivirus fonctionne sous Windows et utilise ses fonctions pour surveiller les dossiers."
+    },
+    {
+      "key": "browser",
+      "title": "un navigateur web",
+      "category": "bases",
+      "keywords": [
+        "navigateur",
+        "chrome",
+        "firefox",
+        " edge ",
+        "safari",
+        "browser"
+      ],
+      "what": "Un navigateur, c'est le logiciel qui affiche les sites web : Chrome, Firefox, Edge, Safari…",
+      "how": "Quand tu tapes une adresse, il demande la page au serveur du site, reçoit du texte, des images et du code, puis assemble le tout pour l'afficher. Il retient aussi tes cookies, ton historique et parfois tes mots de passe.",
+      "protect": "Garde-le à jour, limite les extensions, et vérifie le cadenas et l'adresse avant de taper un mot de passe.",
+      "example": "Exemple : Chrome, Firefox et Edge affichent le même site, chacun à sa manière."
+    },
+    {
+      "key": "email",
+      "title": "l'e-mail",
+      "category": "bases",
+      "keywords": [
+        "e-mail",
+        "email",
+        " mail ",
+        "courriel",
+        "messagerie"
+      ],
+      "what": "Un e-mail, c'est une lettre électronique envoyée d'une adresse (nom@exemple.com) à une autre, en quelques secondes.",
+      "how": "Ton message part vers le serveur de ta messagerie, qui l'envoie au serveur du destinataire, où il attend qu'il le lise. Le nom de l'expéditeur affiché peut être falsifié : c'est pourquoi les e-mails sont la porte d'entrée préférée des arnaques.",
+      "protect": "Ton adresse e-mail permet de réinitialiser tous tes comptes : protège-la avec un mot de passe unique et la double authentification. Méfie-toi des pièces jointes inattendues.",
+      "example": "Exemple : un e-mail « de Netflix » venant de « netflix-support@gmail.com » est faux."
+    },
+    {
+      "key": "download",
+      "title": "un téléchargement",
+      "category": "bases",
+      "keywords": [
+        "telecharger",
+        "telechargement",
+        "download"
+      ],
+      "what": "Télécharger, c'est copier un fichier depuis Internet vers ton appareil.",
+      "how": "Le fichier arrive en général dans le dossier « Téléchargements ». Rien ne garantit qu'il soit honnête : il faut faire confiance à la source. C'est pour ça que notre antivirus surveille ce dossier en temps réel.",
+      "protect": "Télécharge seulement depuis les sites officiels, évite les sites de téléchargement « gratuit » de logiciels payants, et laisse l'antivirus analyser le fichier avant de l'ouvrir.",
+      "example": "Exemple : télécharger VLC sur videolan.org est sûr ; le télécharger depuis un site inconnu ne l'est pas."
+    },
+    {
+      "key": "cloud",
+      "title": "le cloud",
+      "category": "bases",
+      "keywords": [
+        "cloud",
+        "nuage",
+        "stockage en ligne",
+        "google drive",
+        "onedrive",
+        "icloud",
+        "dropbox"
+      ],
+      "what": "Le cloud (le « nuage »), c'est utiliser des ordinateurs d'entreprises, installés dans de grands centres de données, pour stocker tes fichiers ou faire tourner des services.",
+      "how": "Tes photos ne sont pas vraiment « dans un nuage » : elles sont copiées sur des serveurs de Google, Microsoft ou Apple, accessibles depuis n'importe quel appareil connecté avec ton compte.",
+      "protect": "Protège ton compte cloud avec un mot de passe unique et la double authentification : il contient souvent toute ta vie. C'est aussi un bon endroit pour une sauvegarde.",
+      "example": "Exemple : tu prends une photo avec ton téléphone, et elle apparaît sur ton ordinateur grâce à OneDrive."
+    },
+    {
+      "key": "cpu-ram",
+      "title": "le processeur et la mémoire",
+      "category": "bases",
+      "keywords": [
+        "processeur",
+        " cpu ",
+        " ram ",
+        "memoire vive",
+        "memoire",
+        "disque dur",
+        " ssd ",
+        "stockage"
+      ],
+      "what": "Le processeur est le cerveau de l'ordinateur : il fait les calculs. La RAM est sa mémoire de travail, rapide mais effacée à l'extinction. Le disque (dur ou SSD) garde les fichiers pour longtemps.",
+      "how": "C'est comme un cuisinier (le processeur) avec son plan de travail (la RAM, où il pose ce qu'il prépare maintenant) et son placard (le disque, où tout est rangé). Plus le plan de travail est grand, plus il peut faire de choses en même temps.",
+      "protect": "Un processeur qui tourne à fond sans raison peut indiquer un mineur de cryptomonnaie caché : regarde le Gestionnaire des tâches.",
+      "example": "Exemple : un ordinateur avec 8 Go de RAM peut garder ouverts un navigateur, Word et un jeu léger en même temps."
+    },
+    {
+      "key": "network-basics",
+      "title": "un réseau informatique",
+      "category": "bases",
+      "keywords": [
+        "reseau",
+        "reseau informatique",
+        " lan ",
+        "reseau local"
+      ],
+      "what": "Un réseau, c'est plusieurs appareils reliés entre eux pour échanger des informations : les ordinateurs d'une maison, d'une école, ou Internet tout entier.",
+      "how": "Les appareils se connectent par câble ou par Wi-Fi à une box ou un routeur, qui fait circuler les messages entre eux et vers Internet. Chacun a une adresse (l'adresse IP) pour qu'on sache où livrer les données.",
+      "protect": "Protège le réseau de la maison : mot de passe Wi-Fi solide, box à jour, mot de passe d'administration changé.",
+      "example": "Exemple : ton téléphone et ton ordinateur sont sur le même réseau Wi-Fi, ce qui permet d'imprimer depuis le téléphone."
+    },
+    {
+      "key": "bug",
+      "title": "un bug",
+      "category": "bases",
+      "keywords": [
+        " bug ",
+        "bogue",
+        "plantage",
+        "ca plante",
+        "erreur informatique"
+      ],
+      "what": "Un bug, c'est une erreur dans un programme : il fait autre chose que ce qui était prévu, ou il plante.",
+      "how": "Les programmes sont écrits par des humains, qui peuvent se tromper. Certains bugs sont juste gênants ; d'autres sont des failles de sécurité qu'un pirate peut exploiter.",
+      "protect": "Les mises à jour corrigent les bugs. Si un logiciel plante souvent, mets-le à jour ou réinstalle-le depuis le site officiel.",
+      "example": "Exemple : en 1999, beaucoup craignaient le « bug de l'an 2000 », car de vieux programmes notaient l'année avec seulement deux chiffres."
+    },
+    {
+      "key": "programming",
+      "title": "la programmation",
+      "category": "bases",
+      "keywords": [
+        "programmation",
+        "programmer",
+        "coder",
+        " code ",
+        "langage de programmation",
+        "developpeur",
+        " c# ",
+        "python",
+        " java "
+      ],
+      "what": "Programmer, c'est écrire des instructions pour un ordinateur dans un langage qu'il peut comprendre (Python, C#, Java, JavaScript…).",
+      "how": "Le développeur décrit étape par étape ce qu'il veut, comme une recette de cuisine très précise. Le programme est ensuite traduit (compilé ou interprété) pour que l'ordinateur l'exécute.",
+      "protect": "Pour apprendre : Scratch pour débuter, puis Python. Et en sécurité, un bon développeur vérifie toujours ce que tapent les utilisateurs.",
+      "example": "Exemple : notre antivirus est écrit en C# avec .NET ; son IA a été entraînée avec ML.NET."
+    },
+    {
+      "key": "algorithm",
+      "title": "un algorithme",
+      "category": "bases",
+      "keywords": [
+        "algorithme",
+        " algo "
+      ],
+      "what": "Un algorithme, c'est une suite d'étapes précises pour résoudre un problème, comme une recette de cuisine.",
+      "how": "Exemple d'algorithme simple : « pour trouver le plus grand nombre d'une liste, retiens le premier, puis compare-le à chaque suivant et garde le plus grand ». Les ordinateurs appliquent ces recettes des millions de fois par seconde.",
+      "protect": "Les algorithmes des réseaux sociaux choisissent ce que tu vois : garde ton esprit critique et varie tes sources d'information.",
+      "example": "Exemple : notre IA utilise un algorithme appelé LightGBM, qui combine des centaines de petits arbres de décision."
+    },
+    {
+      "key": "general-ai",
+      "title": "l'intelligence artificielle en général",
+      "category": "bases",
+      "keywords": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "ia generative",
+        "intelligence artificielle generale",
+        "robot conversationnel",
+        "chatbot"
+      ],
+      "what": "L'intelligence artificielle, ce sont des programmes qui apprennent à partir d'exemples au lieu d'être programmés règle par règle : reconnaître des images, traduire, discuter (comme ChatGPT, Claude ou Gemini).",
+      "how": "On montre au programme des millions d'exemples ; il ajuste petit à petit ses réglages pour faire de moins en moins d'erreurs. Les IA de conversation ont lu énormément de textes et prédisent la suite la plus probable d'une phrase. Elles sont très utiles, mais peuvent se tromper avec assurance.",
+      "protect": "Vérifie les informations importantes données par une IA, ne lui confie pas de données personnelles ou confidentielles, et méfie-toi des deepfakes.",
+      "example": "Exemple : notre antivirus utilise une IA spécialisée (LightGBM) pour reconnaître les fichiers malveillants ; Shieldy peut utiliser une IA générative locale pour la culture générale."
+    },
+    {
+      "key": "data",
+      "title": "les données",
+      "category": "bases",
+      "keywords": [
+        "donnees",
+        " data ",
+        "big data",
+        "octet",
+        " giga ",
+        " mega "
+      ],
+      "what": "Les données, ce sont toutes les informations enregistrées par les ordinateurs : textes, photos, chiffres, historiques… On les mesure en octets (Ko, Mo, Go, To).",
+      "how": "Un octet peut représenter une lettre. Une photo pèse quelques Mo, un film quelques Go. Les entreprises collectent et analysent d'énormes quantités de données (le « big data ») pour comprendre les comportements ou entraîner des IA.",
+      "protect": "Tes données personnelles ont de la valeur : partage-les le moins possible et sache que tu as des droits (RGPD).",
+      "example": "Exemple : le modèle d'IA de notre antivirus pèse environ 15 Ko, mais il a été entraîné sur plus de 1 300 fichiers."
+    }
+  ]
+}

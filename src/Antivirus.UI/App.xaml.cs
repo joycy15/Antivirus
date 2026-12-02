@@ -53,12 +53,27 @@ public partial class App : Application
         var signatureStore = new SignatureStore(Path.Combine(dataDir, "signatures.db"));
         Task.Run(() => signatureStore.InitializeAsync()).GetAwaiter().GetResult();
 
+        // Import automatique de signatures.txt (format : sha256;nom;niveau). Les signatures déjà
+        // présentes sont ignorées : relancer l'application ne crée donc aucun doublon.
+        string signaturesFile = Path.Combine(dataDir, "signatures.txt");
+        if (File.Exists(signaturesFile))
+        {
+            try
+            {
+                Task.Run(() => signatureStore.ImportFileAsync(signaturesFile)).GetAwaiter().GetResult();
+            }
+            catch
+            {
+                // Un fichier de signatures illisible ne doit pas empêcher l'application de démarrer.
+            }
+        }
+
         var hasher = new Sha256FileHasher();
         ISignatureEngine signatureEngine = new CompositeSignatureEngine(
             new SignatureEngine(signatureStore, hasher, eventRelay),
             new HeuristicEngine(hasher, eventRelay));
 
-        // --- Dev 2 : moteur IA --------------------------------------------------------------------------
+        // --- Dev 2 : moteur IA (modèle ML.NET si présent, sinon formule de secours) ---------------------
         IAiEngine aiEngine = new AiEngine(eventRelay);
 
         // --- Dev 5 : orchestrateur, journal miniSOC, incidents, historique ------------------------------
@@ -96,7 +111,7 @@ public partial class App : Application
         s.AddSingleton<IUpdateService>(new SignatureDatabaseUpdateService(
             signatureStore,
             Path.Combine(dataDir, "signatures.db"),
-            Path.Combine(dataDir, "signatures.txt"),
+            signaturesFile,
             services.EventSink));
         s.AddSingleton<IScanHistory>(services.History);
         s.AddSingleton<ISecurityEventSink>(services.EventSink);
@@ -118,6 +133,7 @@ public partial class App : Application
         s.AddTransient<QuarantineViewModel>();
         s.AddTransient<HistoryViewModel>();
         s.AddTransient<AiEngineViewModel>();
+        s.AddSingleton<AssistantViewModel>();   // singleton : la conversation est gardée quand on change de page
         s.AddTransient<IncidentsViewModel>();
 
         s.AddSingleton<MainWindow>();

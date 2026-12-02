@@ -97,6 +97,7 @@ D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Themes\Col
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Themes\Styles.baml
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\AiEngineView.baml
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\AlertCard.baml
+D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\AssistantView.baml
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\HistoryTable.baml
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\IncidentsView.baml
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\ProtectionView.baml
@@ -106,6 +107,7 @@ D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\Thre
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\MainWindow.g.cs
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\AiEngineView.g.cs
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\AlertCard.g.cs
+D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\AssistantView.g.cs
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\DashboardView.g.cs
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\HistoryTable.g.cs
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Views\HistoryView.g.cs
@@ -133,3 +135,4 @@ D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\refint\AIS
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\AIShield.pdb
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\Antivirus.UI.genruntimeconfig.cache
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\obj\Debug\net10.0-windows\ref\AIShield.dll
+D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\bin\Debug\net10.0-windows\Assistant\knowledge.json

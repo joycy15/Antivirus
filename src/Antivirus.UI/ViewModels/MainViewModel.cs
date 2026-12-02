@@ -28,16 +28,17 @@ public partial class MainViewModel : ObservableObject
         // Icônes : police "Segoe MDL2 Assets" (Windows 10/11). Change les codes \uXXXX si une icône ne s'affiche pas.
         NavItems = new[]
         {
-            new NavItem("dashboard", "Tableau de bord", "\uE80F"),
-            new NavItem("quick", "Analyse rapide", "\uE945"),
-            new NavItem("full", "Analyse complète", "\uE721"),
-            new NavItem("custom", "Analyse personnalisée", "\uE713"),
-            new NavItem("protection", "Protection en temps réel", "\uEA18"),
-            new NavItem("threats", "Menaces détectées", "\uE7BA"),
-            new NavItem("quarantine", "Quarantaine", "\uE72E"),
-            new NavItem("history", "Historique", "\uE81C"),
-            new NavItem("ai", "Moteur IA", "\uE9D9"),
-            new NavItem("incidents", "Incidents", "\uE8FD"),
+            new NavItem("dashboard", "Tableau de bord", ""),
+            new NavItem("quick", "Analyse rapide", ""),
+            new NavItem("full", "Analyse complète", ""),
+            new NavItem("custom", "Analyse personnalisée", ""),
+            new NavItem("protection", "Protection en temps réel", ""),
+            new NavItem("threats", "Menaces détectées", ""),
+            new NavItem("quarantine", "Quarantaine", ""),
+            new NavItem("history", "Historique", ""),
+            new NavItem("ai", "Moteur IA", ""),
+            new NavItem("assistant", "Assistant Shieldy", ""),
+            new NavItem("incidents", "Incidents", ""),
         };
 
         var info = ai.GetModelInfo();
@@ -71,6 +72,7 @@ public partial class MainViewModel : ObservableObject
             "quarantine" => _sp.GetRequiredService<QuarantineViewModel>(),
             "history" => _sp.GetRequiredService<HistoryViewModel>(),
             "ai" => _sp.GetRequiredService<AiEngineViewModel>(),
+            "assistant" => _sp.GetRequiredService<AssistantViewModel>(),
             "incidents" => _sp.GetRequiredService<IncidentsViewModel>(),
             _ => null
         };

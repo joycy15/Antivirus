@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 D:\Bachelor 2\C#\Antivirus\src\Antivirus.UI\App.xaml
-131844367769
+141427657427
 
-401583587886
+45-1399474177
 243917645643
-MainWindow.xaml;Themes\Colors.xaml;Themes\Styles.xaml;Views\AiEngineView.xaml;Views\AlertCard.xaml;Views\DashboardView.xaml;Views\HistoryTable.xaml;Views\HistoryView.xaml;Views\IncidentsView.xaml;Views\ProtectionView.xaml;Views\QuarantineView.xaml;Views\ScanView.xaml;Views\ThreatsView.xaml;
+MainWindow.xaml;Themes\Colors.xaml;Themes\Styles.xaml;Views\AiEngineView.xaml;Views\AlertCard.xaml;Views\AssistantView.xaml;Views\DashboardView.xaml;Views\HistoryTable.xaml;Views\HistoryView.xaml;Views\IncidentsView.xaml;Views\ProtectionView.xaml;Views\QuarantineView.xaml;Views\ScanView.xaml;Views\ThreatsView.xaml;
 
 False
 
