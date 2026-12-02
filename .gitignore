@@ -11,3 +11,7 @@ TestResults/
 # Jeu de données d'entraînement (très lourd : ne jamais le commiter).
 # Le modèle entraîné (models/mlnet_model.zip + .sha256 + .metrics.json) lui, DOIT être commité.
 /data/
+
+# Application publiee (a distribuer via GitHub Releases)
+publish/
+publish.log
